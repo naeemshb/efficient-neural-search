@@ -16,7 +16,11 @@ I froze the configuration on 24 December 2026, before any official test pair was
 
 **Checkpoint selection.** I named seed 42 as the source seed before any training result existed. Epoch 3 was not fixed in advance. It was selected by the predefined development criterion (highest development NDCG@10, the earlier epoch on a tie), and that criterion selected epoch 3 in all six runs. Rank allocations were computed from the weights alone.
 
-**Commit ids.** The frozen record and the result summaries name commits from my local development history (code revision `12e88f7`). This repository is a single-commit snapshot of that work, so those commit ids do not resolve here. The Git object ids of the code trees do: `git rev-parse HEAD:src` prints the id recorded under `fingerprints.code.git_objects`.
+**Commit IDs.** The frozen record and the result summaries refer to my local experiment history (code revision `12e88f7`). I published the [original snapshot](https://github.com/naeemshb/efficient-neural-search/commit/dfcdd482225868bfc25f22014c5bc88c4ae50593) separately. The local commit IDs do not resolve on GitHub. To compare the source in a checkout with `fingerprints.code.git_objects`, run the following command. The documentation and reporting utilities in `reports/` are outside these five frozen paths.
+
+```bash
+git rev-parse HEAD:src HEAD:configs HEAD:scripts HEAD:pyproject.toml HEAD:uv.lock
+```
 
 ## The 13 variants
 
@@ -42,7 +46,7 @@ I froze the configuration on 24 December 2026, before any official test pair was
 
 Also planned: retrieval Recall@20 and the share of queries with no relevant candidate, MRR@10 and Recall@10, metrics conditional on a relevant candidate, the grouped bootstrap, and the split by whether a test query shares a relevant document with a fitting query.
 
-Two comparisons from the Milestone 1 development report (distilled seed 42 − pretrained and supervised seed 42 − pretrained) were not in the frozen list. The evaluator does not compute them on the test split.
+The evaluator estimates paired intervals for distilled seed 42 and supervised seed 42 against pretrained MiniLM on development data only. On test, the corresponding scores are descriptive.
 
 ## Same inputs for every variant
 

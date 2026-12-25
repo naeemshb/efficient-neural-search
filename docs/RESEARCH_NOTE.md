@@ -1,78 +1,87 @@
-# Distillation and Compression for Neural Search: research note
+# What does a smaller reranker gain from a stronger teacher?
 
-Naeem Shahabi Sani, December 2026
+Naeem Shahabi Sani · December 2026 · [Test tables](../results/final/test/tables.md) · [Protocol](FROZEN_PROTOCOL.md)
 
-## Questions
+Qwen3-Reranker-0.6B had the best ranking quality on SciFact, but took about 2.9 seconds to score a list of 20 abstracts on my M3 Pro using MPS. Could a 15.6M-parameter MiniLM cross-encoder learn some of that advantage? I also tested how much CPU time I could save by quantizing the student or factoring its largest feed-forward layers.
 
-I asked three questions about a small cross-encoder reranker for scientific claim search, each with a comparison fixed before the test split was scored.
+## Separating fine-tuning from distillation
 
-1. Does distilling a larger reranker into the student beat training on relevance labels alone?
-2. Does dynamic INT8 quantization change ranking quality, and what does it save?
-3. At an equal parameter budget, does an adaptive low-rank allocation beat a uniform one?
+I removed two training claims that duplicated test claims. Of the remaining 807 claims, I used 646 for fitting and 161 for development. Claims sharing wording or relevant evidence stayed together within that split. At evaluation, BM25 (k1 = 1.5, b = 0.75) retrieved 20 candidates from 5,183 abstracts. All neural models scored the same text spans, subject to a 512-token limit.
 
-## Method
+I started each run from the same MS MARCO MiniLM-L2 checkpoint. Each fitting list held 10 abstracts, including all known positives. I treated the other candidates as negatives, although some could be relevant and unjudged. Each pair of runs shared its lists, shuffle order, optimizer and training budget.
 
-**Data and candidates.** SciFact in the BEIR distribution: 5,183 abstracts, 809 training queries and 300 official test queries. I removed two training queries whose claims duplicate test claims and split the rest into 646 fitting and 161 development queries, keeping claims that share wording or a relevant abstract on the same side. BM25 (k1 = 1.5, b = 0.75) retrieves 20 candidates per query. All rerankers score the same lists and the same text spans, truncated at 512 tokens.
+- **Supervised.** The student minimized cross-entropy against a target that put equal mass on each judged positive.
+- **Distilled.** I added the Qwen score distribution over the same list. The [loss](../src/efficient_search/losses.py) was `0.5 × label loss + 0.5 × T² × KL(teacher ‖ student)`, with temperature 2 for both distributions.
 
-**Models.** The teacher is Qwen3-Reranker-0.6B, scored one pair at a time on MPS. The student is `ms-marco-MiniLM-L2-v2`, a two-layer cross-encoder with 15.6 M parameters.
+I used AdamW, a learning rate of 2 × 10⁻⁵, weight decay 0.01 and eight queries per update. I chose seed 42 in advance for the primary comparison and both compression methods. Seeds 43 and 44 measured training variability. The checkpoint rule selected the highest development NDCG@10, breaking ties in favor of the earlier epoch. All six runs selected epoch 3, the last one allowed.
 
-**Training.** Both arms start from the same weights and use the same lists of 10 candidates, shuffle order, AdamW settings (learning rate 2e-5, weight decay 0.01), 8 queries per update and 3 epochs. The supervised arm minimizes a listwise cross-entropy against the judged positives. The distilled arm minimizes `0.5 · label loss + 0.5 · T² · KL(teacher ‖ student)` with T = 2. I trained seeds 42, 43 and 44 in both arms and named seed 42 as the primary seed and the source for compression before training. The checkpoint rule was the highest development NDCG@10, with the earlier epoch on a tie. It selected epoch 3 in all six runs.
+![Development NDCG@10 and training label loss by epoch for all six runs](figures/m1_training_curves.png)
 
-**Quantization.** The distilled seed 42 student was exported to ONNX (opset 20) and quantized with ONNX Runtime dynamic quantization: INT8 weights for `MatMul` and `Gemm`, activations quantized at run time. On 3,220 development pairs the FP32 export matched PyTorch within 2.1e-5 in logits, with no ranking change.
+The curves were still rising when training ended. The development advantage of +0.0098 for distillation at seed 42 came from the same queries I used to select checkpoints.
 
-**Low rank.** I factorized the four feed-forward matrices of the student (intermediate and output projections of both layers) with randomized SVD (`torch.svd_lowrank`, q = 304, 3 power iterations). A rank-r factor pair of a 1536 × 384 matrix stores 1,920 · r weights, so any two allocations with the same total rank store the same number of weights. The uniform arm uses rank 192 everywhere. The adaptive arm starts every matrix at rank 64 and hands out increments of 16 greedily to the matrix whose next singular values recover the largest share of its own squared Frobenius norm. At total rank 768 both arms store 1,474,560 factor weights: 37.5% fewer than the four dense matrices and 5.67% fewer parameters in the whole model. No fine-tuning follows the factorization.
+## What held up on test
 
-**Statistics.** NDCG@10 over all queries is the primary metric, and a query with no relevant candidate scores zero. Differences are paired per query, with percentile 95% intervals from 10,000 bootstrap draws. A second interval resamples groups of related claims.
+I froze the code, checkpoints, candidate lists and ten comparisons before scoring the 300 official test queries. BM25 Recall@20 was 0.8323. The 45 queries with no relevant candidate scored zero for every method.
 
-**Protocol.** I froze the code revision, weights, inputs and the list of ten comparisons, then scored the test split once. [FROZEN_PROTOCOL.md](FROZEN_PROTOCOL.md) lists what was frozen and every earlier contact with test data.
+| Method | NDCG@10 | MRR@10 | Recall@10 |
+|---|---:|---:|---:|
+| BM25 | 0.6519 | 0.6186 | 0.7740 |
+| Qwen teacher | 0.7354 | 0.7116 | 0.8289 |
+| MiniLM before SciFact training | 0.6529 | 0.6162 | 0.7966 |
+| Supervised, seed 42 | 0.7023 | 0.6709 | 0.8223 |
+| Distilled, seed 42 | 0.7022 | 0.6719 | 0.8189 |
+| Distilled, ONNX INT8 | 0.7051 | 0.6762 | 0.8156 |
+| Uniform rank 192 | 0.7007 | 0.6683 | 0.8156 |
+| Adaptive ranks | 0.6991 | 0.6661 | 0.8156 |
 
-## Results on the test split
+The teacher led the distilled student by 0.0333 NDCG@10 [0.0110, 0.0555]. Adding its scores to student training changed test NDCG@10 by −0.0002 [−0.0074, +0.0071] and MRR@10 by +0.0011 for seed 42. Across three seeds, the mean NDCG@10 difference was +0.0021 [−0.0030, +0.0070]. Each difference uses unrounded per-query metrics.
 
-BM25 Recall@20 is 0.8323, and 45 of 300 queries have no relevant abstract among the candidates.
+The intervals use 10,000 paired bootstrap draws over queries. They describe uncertainty for these fixed checkpoints. Resampling the 247 groups of related claims gave the same conclusions. [Full comparisons](../results/final/test/tables.md#planned-comparisons-absolute-ndcg10-difference)
 
-| Variant | NDCG@10 | MRR@10 |
-|---|---:|---:|
-| BM25 order | 0.6519 | 0.6186 |
-| Qwen teacher | 0.7354 | 0.7116 |
-| MiniLM pretrained | 0.6529 | 0.6162 |
-| Supervised, seed 42 | 0.7023 | 0.6709 |
-| Distilled, seed 42 | 0.7022 | 0.6719 |
-| ONNX INT8 | 0.7051 | 0.6762 |
-| Uniform rank 192 | 0.7007 | 0.6683 |
-| Adaptive ranks | 0.6991 | 0.6661 |
+### Did document overlap matter?
 
-All 13 rows, the 10 comparisons and the grouped intervals are in [tables.md](../results/final/test/tables.md).
+I split test claims by whether any relevant abstract was also labeled relevant for a fitting claim. I planned this analysis before scoring the test set. The following means average the three seeds.
 
-**Question 1: no clear overall advantage.** Distilled − supervised is −0.0002 [−0.0074, +0.0071] for seed 42 and +0.0021 [−0.0030, +0.0070] for the three-seed mean. For seed 42, MRR@10 rose by 0.0011 while NDCG@10 fell by 0.0002. On development data the seed 42 difference had been +0.0098 [+0.0014, +0.0198]. The development queries also selected the checkpoints and number only 161, and the test split did not confirm the advantage. The two arms are still different models: they agree on NDCG@10 for about 260 of 300 queries, but the top-ranked document differs in 27 to 32 lists per seed.
+| Test subset | Queries | Supervised | Distilled | Difference and 95% interval |
+|---|---:|---:|---:|---:|
+| Shared relevant abstract | 148 | 0.7424 | 0.7343 | −0.0081 [−0.0159, −0.0013] |
+| No shared relevant abstract | 152 | 0.6564 | 0.6684 | +0.0120 [+0.0062, +0.0187] |
 
-**Overlap analysis, reported separately.** The planned split by shared relevant abstracts gives a three-seed difference of −0.0081 [−0.0159, −0.0013] on the 148 queries that share a relevant abstract with a fitting query and +0.0120 [+0.0062, +0.0187] on the other 152. These intervals are unadjusted, and the subsets also differ in baseline difficulty (BM25 scores 0.6619 and 0.6422). The split cannot establish memorization or causation, and it does not show that a document was never seen during training. A direct test would retrain without the overlapping fitting queries, which I did not do.
+The direction changed across subsets for all three seeds. The subsets also differed in BM25 quality (0.6619 versus 0.6422), and an abstract could appear as a training distractor even if it was never labeled relevant. The intervals are unadjusted for multiple comparisons. I did not test the difference between subgroups directly or establish a mechanism such as memorization.
 
-**Question 2: no loss detected, equivalence not established.** INT8 − FP32 is +0.0029 [−0.0037, +0.0095]. Quantization reorders 296 of 300 lists and changes the top document in 20, while NDCG@10 is equal on 270 queries. On the development workload INT8 lowered ONNX Runtime median latency per 20-document list from 277.0 to 163.7 ms (40.9%) and the graph from 59.9 to 49.3 MiB. PyTorch CPU FP32 measured 129.1 ms in the same session, so quantization made the ONNX path faster but not faster than PyTorch on this machine.
+## Two ways to reduce latency
 
-**Question 3: no adaptive advantage demonstrated.** Adaptive − uniform is −0.0016 [−0.0082, +0.0047]. NDCG@10 is equal on 285 queries, although 275 lists differ somewhere in order. The adaptive rule moved a single increment of 16 (ranks 192, 176, 208, 192), because the four spectra decay slowly and almost in parallel. Against the dense student, uniform is −0.0014 [−0.0124, +0.0097] and adaptive −0.0031 [−0.0151, +0.0087]: neither a loss nor preservation is established. Uniform factorization lowered pooled median latency from 130.8 to 119.3 ms (8.8%) against the dense baseline measured in the same session.
+I timed the distilled seed 42 model on a MacBook Pro with an M3 Pro and 18 GB of memory. Each CPU run used four intra-op threads, one inter-op thread and batches of four pairs. After five warm-up requests, I timed 50 development queries, one at a time. I pooled three fresh-process runs per configuration. Each timing includes tokenization through sorting and excludes retrieval and model loading.
 
-**Teacher.** The teacher is better than the pretrained student by +0.0825 [+0.0560, +0.1097] and better than the distilled student by +0.0333 [+0.0110, +0.0555]. It takes about 2.9 s per list on MPS.
+**Dynamic INT8.** I exported the model to ONNX opset 20. On 3,220 development pairs, the largest absolute logit error against PyTorch was 2.15 × 10⁻⁵ with no change in ranking. Dynamic quantization converted 14 weight tensors in linear operations to INT8. The graph shrank from 59.9 to 49.3 MiB. Median latency in ONNX Runtime fell from 277.0 to 163.7 ms, while PyTorch FP32 took 129.1 ms in that session.
 
-![Singular-value decay, retained energy and ranks per matrix](figures/m2_ranks_and_spectra.png)
+On test, INT8 changed NDCG@10 by +0.0029 [−0.0037, +0.0095] against ONNX FP32. I detected no loss in this metric. The interval leaves room for a small loss or gain. Recall@10 fell from 0.8189 to 0.8156 and 20 lists changed their top result.
 
-*Left: singular values of the four factorized matrices from the randomized SVD. Middle: share of squared Frobenius norm retained at each rank, with dots at the adaptive ranks. Right: rank per matrix in the two arms. At rank 192 of a possible 384, each matrix keeps 81% to 86% of its energy.*
+**Randomized SVD.** I decomposed the four MiniLM feed-forward projections once per budget using `torch.svd_lowrank` with q = 304 and three power iterations. Each projection is 1,536 × 384 or its transpose. Every unit of rank costs 1,920 weights, so a total rank of 768 gives both allocations exactly 1,474,560 factor weights. This removes 37.5% of the four matrices and 5.67% of the entire model. I ran the factors directly without recovery training.
 
-![Training curves](figures/m1_training_curves.png)
+![Singular values, retained energy and rank allocations for four feed-forward matrices](figures/m2_ranks_and_spectra.png)
 
-*Left: development NDCG@10 by epoch for the six training runs (epoch 0 is the pretrained student). Right: mean label loss on the fitting lists. Every run was still improving at the three-epoch limit, which was fixed in advance.*
+The [adaptive rule](../src/efficient_search/compression.py) starts each matrix at rank 64. Each step assigns 16 more dimensions to the matrix with the largest gain in retained energy relative to its own squared Frobenius norm. The spectra were similar enough that the allocation differed from uniform by one step (192, 176, 208, 192). Adaptive minus uniform was −0.0016 [−0.0082, +0.0047] on test.
 
-## Limits
+### Two queries with opposite outcomes
 
-- One dataset, one teacher, one student architecture, three seeds. Both arms may be undertrained.
-- Intervals reflect query sampling, not training variability beyond the three seeds.
-- A fixed BM25 top-20 shortlist caps every reranker, and 24.4% of test pairs were truncated at 512 tokens.
-- Latency was measured on one M3 Pro on a development workload. An earlier benchmark attempt coincided with a macOS background job and is kept separately in `results/milestone1/benchmark_first_attempt_background_load/`. Memory results are inconclusive.
-- The factorized matrices are not close to low rank, and no recovery fine-tuning was tried.
+Uniform rank 192 lowered median latency from 130.8 to 119.3 ms in the second session. Compared with dense PyTorch, mean test NDCG@10 changed by −0.0014 [−0.0124, +0.0097]. That small average hides 26 improvements, 25 declines and 249 ties.
 
-## Evidence
+| Test query | First relevant rank, dense → uniform | NDCG@10, dense → uniform | Recall@10 for both |
+|---|---:|---:|---:|
+| 100 | 1 → 3 | 1.0 → 0.5 | 1.0 |
+| 183 | 3 → 1 | 0.5 → 1.0 | 1.0 |
 
-- Test: [`summary.json`](../results/final/test/summary.json), [`per_query.json`](../results/final/test/per_query.json), [`tables.md`](../results/final/test/tables.md)
-- Development: [Milestone 1 report](../results/milestone1/milestone1_report.md), [Milestone 2 report](../results/milestone2/milestone2_report.md)
-- ONNX checks: [`export_parity.json`](../results/milestone1/export_parity.json), [`quantization.json`](../results/milestone1/quantization.json)
-- Low rank: [`compression_budget768.json`](../results/milestone2/compression_budget768.json), [rank manifests](../artifacts/lowrank/)
-- Data and models: [DATA_AND_MODELS.md](DATA_AND_MODELS.md)
+These were the largest decline and gain in the [saved per-query results](../results/final/test/per_query.json). Both lists retained all relevant abstracts in the top ten. A reader who only opens the first result would experience a different outcome.
+
+![Development NDCG@10 against warm p95 latency, with a detail view of the three PyTorch CPU variants](figures/m2_quality_vs_p95.png)
+
+The right panel shows pooled p95 latency as dots and the three run values as ticks. All three paired 95% intervals for the development NDCG@10 differences between those models include zero.
+
+## What I would choose
+
+For this workload, I would start with dense PyTorch FP32. It beat both ONNX configurations in the same session and needs no custom layers. If saving another 11.5 ms per list justified the extra implementation work, I would try uniform rank 192 and check the top result on representative queries first.
+
+This is an offline benchmark on one machine and one dataset. The fixed shortlist limits every reranker, 24.4% of test pairs needed truncation, and peak memory measurements were inconclusive. The [timing records](../results/README.md) include a separate first attempt affected by background load. I excluded that attempt from the reported measurements.
+
+[Export parity](../results/milestone1/export_parity.json) · [Quantization](../results/milestone1/quantization.json) · [Rank manifests](../artifacts/lowrank/) · [Compression data](../results/milestone2/compression_budget768.json) · [Data and models](DATA_AND_MODELS.md)

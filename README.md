@@ -1,147 +1,96 @@
-# Distillation and Compression for Neural Search
+# Efficient neural reranking on Apple silicon
 
-I tested three ways to make a neural reranker cheaper on SciFact: distilling Qwen3-Reranker-0.6B into a two-layer MiniLM cross-encoder, dynamic INT8 quantization of the ONNX export, and low-rank factorization of the feed-forward weights with randomized SVD.
+[Research note](docs/RESEARCH_NOTE.md) · [Test results](results/final/test/tables.md) · [Verify the numbers](#verify-the-saved-results) · [Source code](src/efficient_search/) · [Reproduce the study](docs/REPRODUCING.md)
 
-**Short answer.** On the 300 official test queries, distillation showed no clear overall advantage over label-only training (primary seed 42: −0.0002 NDCG@10, paired 95% interval [−0.0074, +0.0071]). Dynamic INT8 cut ONNX Runtime median latency by 40.9% with no detected quality loss, although equivalence was not established and PyTorch CPU FP32 was faster than both ONNX variants on this machine. Uniform low-rank factorization cut median latency by 8.8% against its matched dense baseline, and an adaptive rank allocation showed no advantage over the uniform one at equal total rank.
+I built a search pipeline to find evidence for or against scientific claims. BM25 retrieves 20 candidates from 5,183 SciFact abstracts. I tested whether knowledge distillation, INT8 quantization and low-rank compression could make reranking those candidates cheaper.
 
-The configuration was frozen before any test pair was scored, and the test split was evaluated once. Details are in the [research note](docs/RESEARCH_NOTE.md) and the [frozen protocol](docs/FROZEN_PROTOCOL.md).
+**The fastest configuration I measured took 119.3 ms per list** on an Apple M3 Pro CPU. I used randomized SVD to factor four MiniLM weight matrices at rank 192. Median latency fell **8.8%** against the matched PyTorch baseline. Test NDCG@10 changed by −0.0014, with a paired 95% interval of [−0.0124, +0.0097].
 
-## Setup
+![Median latency for 20 abstracts. ONNX Runtime fell from 277.0 to 163.7 ms with INT8. PyTorch fell from 130.8 to 119.3 ms with uniform rank 192.](docs/figures/latency.png)
 
-- **Data:** SciFact in the BEIR distribution. 5,183 abstracts, 300 official test queries. The 809 training queries were split into 646 fitting and 161 development queries after removing two that duplicate test claims.
-- **Candidates:** BM25 top 20 for every query. Every reranker scores the same 20 abstracts.
-- **Teacher:** `Qwen/Qwen3-Reranker-0.6B`. **Student:** `cross-encoder/ms-marco-MiniLM-L2-v2` (15.6 M parameters).
-- **Training:** three epochs, seeds 42, 43 and 44, in two matched arms: labels only (supervised) and labels plus the teacher's soft scores (distilled).
-- **Hardware:** one Apple M3 Pro laptop with 18 GB of memory.
+**Why benchmark two runtimes?** Dynamic INT8 cut ONNX Runtime median latency by **40.9%**. PyTorch FP32 still finished 34.6 ms sooner than ONNX INT8. I measured the dense PyTorch model again in the second session to isolate the effect of factorization.
 
-## Test results
+Both sessions used the same 50 development queries, three fresh processes per variant and one request at a time. Latency includes tokenization, scoring and sorting. It excludes retrieval and model loading. [ONNX session](results/milestone1/benchmark_summary.json) · [Low-rank session](results/milestone2/benchmark_summary.json) · [Benchmark code](src/efficient_search/benchmark.py)
 
-NDCG@10 on all 300 test queries. BM25 retrieved no relevant abstract in its top 20 for 45 of them. Those queries stay in the primary metric and score zero for every reranker.
+## What changed ranking quality?
 
-| Variant | NDCG@10 |
+I fine-tuned a **15.6M-parameter MiniLM cross-encoder** twice per seed (42, 43, 44). One run used relevance labels alone. The other added a listwise loss from **Qwen3-Reranker-0.6B** scores. I chose the distilled seed 42 model in advance for both compression studies and selected the epoch by development NDCG@10.
+
+| SciFact test, 300 queries | NDCG@10 |
 |---|---:|
-| BM25 (retrieval order) | 0.6519 |
-| Qwen3-Reranker-0.6B teacher | 0.7354 |
-| MiniLM-L2 pretrained | 0.6529 |
-| MiniLM-L2 supervised, seeds 42 / 43 / 44 | 0.7023 / 0.6982 / 0.6960 |
-| MiniLM-L2 distilled, seeds 42 / 43 / 44 | 0.7022 / 0.6989 / 0.7016 |
-| Distilled seed 42, ONNX FP32 | 0.7022 |
-| Distilled seed 42, ONNX dynamic INT8 | 0.7051 |
-| Distilled seed 42, uniform rank 192 | 0.7007 |
-| Distilled seed 42, adaptive ranks | 0.6991 |
+| BM25 | 0.6519 |
+| Qwen teacher | 0.7354 |
+| MiniLM before SciFact training | 0.6529 |
+| Supervised MiniLM, three-seed mean | 0.6988 |
+| Distilled MiniLM, three-seed mean | 0.7009 |
 
-| Planned comparison | NDCG@10 difference | Paired 95% interval |
-|---|---:|---|
-| Distilled − supervised, seed 42 (primary) | −0.0002 | [−0.0074, +0.0071] |
-| Distilled − supervised, mean over three seeds | +0.0021 | [−0.0030, +0.0070] |
+**Label-only training accounted for most of the gain.** For seed 42, adding teacher scores improved development NDCG@10 by 0.0098. On test, the difference was −0.0002. The three-seed comparison also showed no clear advantage for distillation.
+
+| Test comparison | Δ NDCG@10 | Paired 95% interval |
+|---|---:|---:|
+| Distilled − supervised, seed 42 | −0.0002 | [−0.0074, +0.0071] |
+| Distilled − supervised, mean over seeds | +0.0021 | [−0.0030, +0.0070] |
 | ONNX INT8 − ONNX FP32 | +0.0029 | [−0.0037, +0.0095] |
-| Adaptive − uniform, total rank 768 | −0.0016 | [−0.0082, +0.0047] |
-| Qwen teacher − pretrained MiniLM | +0.0825 | [+0.0560, +0.1097] |
+| Adaptive − uniform rank allocation | −0.0016 | [−0.0082, +0.0047] |
+| Qwen teacher − distilled seed 42 | +0.0333 | [+0.0110, +0.0555] |
 
-![Planned comparisons on development and test data](docs/figures/final_test_comparisons.png)
+I froze the [evaluation plan](docs/FROZEN_PROTOCOL.md) before scoring the test pairs. All 13 variants used the same candidates. BM25 missed every relevant abstract for 45 queries, which scored zero. The intervals use 10,000 paired bootstrap draws over queries with the trained models held fixed.
 
-*Mean NDCG@10 difference and paired 95% bootstrap interval for the ten planned comparisons. Grey: 161 development queries. Blue: 300 official test queries. The two query sets are never pooled.*
+![Paired 95% intervals for the ten comparisons on development and test queries](docs/figures/final_test_comparisons.png)
 
-Evidence:
+[All 13 variants, MRR and recall](results/final/test/tables.md#all-queries-a-retrieval-miss-scores-zero) · [Grouped intervals](results/final/test/tables.md#planned-comparisons-absolute-ndcg10-difference) · [Per-query metrics](results/final/test/per_query.json)
 
-- [All 13 rows](results/final/test/tables.md#all-queries-a-retrieval-miss-scores-zero) with MRR@10 and Recall@10.
-- [All 10 planned comparisons](results/final/test/tables.md#planned-comparisons-absolute-ndcg10-difference), with intervals over queries and over groups of related claims.
-- [`summary.json`](results/final/test/summary.json) and [per-query metrics](results/final/test/per_query.json).
+<details>
+<summary>Individual training seeds and compressed students</summary>
 
-### How to read these numbers
+| Student | Test NDCG@10 | MRR@10 | Recall@10 |
+|---|---:|---:|---:|
+| Supervised, seed 42 | 0.7023 | 0.6709 | 0.8223 |
+| Supervised, seed 43 | 0.6982 | 0.6652 | 0.8189 |
+| Supervised, seed 44 | 0.6960 | 0.6647 | 0.8123 |
+| Distilled, seed 42 | 0.7022 | 0.6719 | 0.8189 |
+| Distilled, seed 43 | 0.6989 | 0.6659 | 0.8223 |
+| Distilled, seed 44 | 0.7016 | 0.6704 | 0.8223 |
+| ONNX FP32 | 0.7022 | 0.6719 | 0.8189 |
+| ONNX INT8 | 0.7051 | 0.6762 | 0.8156 |
+| Uniform rank 192 | 0.7007 | 0.6683 | 0.8156 |
+| Adaptive ranks | 0.6991 | 0.6661 | 0.8156 |
 
-- **Distillation.** Seed 42 was named as the primary seed before training. Its difference is −0.0002 NDCG@10, while its MRR@10 difference is +0.0011, so the two metrics disagree in sign and both are close to zero. The three-seed mean is +0.0021 [−0.0030, +0.0070]. On development data the same comparison had been +0.0098 [+0.0014, +0.0198] for seed 42. The test split did not confirm it.
-- **Checkpoint selection.** The development criterion (highest development NDCG@10, earlier epoch on a tie) selected epoch 3, the last epoch, in all six runs. No test performance metric informed any selection.
-- **Equal NDCG is not the same as identical rankings.** Adaptive and uniform have equal NDCG@10 on 285 of 300 queries, yet 275 lists differ somewhere in their order. INT8 and FP32 have equal NDCG@10 on 270 queries while 296 lists are reordered.
-- **Teacher.** The Qwen reranker is the one large, clearly supported difference: +0.0825 over the pretrained student and +0.0333 [+0.0110, +0.0555] over the distilled student.
+The last four rows use the distilled seed 42 checkpoint. Differences above use unrounded per-query metrics.
 
-### Overlap analysis
+</details>
 
-I planned one sensitivity analysis before the test evaluation: split the test queries by whether a relevant abstract is also a relevant abstract of a fitting query. The claims always differ.
+## What the averages hide
 
-| Test subset | Queries | Distilled − supervised, three-seed mean | 95% interval, unadjusted |
-|---|---:|---:|---|
-| Shares a relevant abstract with a fitting query | 148 | −0.0081 | [−0.0159, −0.0013] |
-| Shares none | 152 | +0.0120 | [+0.0062, +0.0187] |
+Uniform factorization changed the first result on **45 of 300 queries**. On query 100 the first relevant abstract dropped from rank 1 to 3. On query 183 it rose from 3 to 1. Those two changes cancel exactly in mean NDCG@10. [Inspect the two cases](docs/RESEARCH_NOTE.md#two-queries-with-opposite-outcomes)
 
-The intervals are not adjusted for the number of comparisons. This split cannot establish memorization or causation, and it does not show that a document was never seen during training: it only marks abstracts that were judged relevant for a fitting query. The primary result stays as stated above. [Full subset tables](results/final/test/tables.md#overlap-sensitivity-shares-a-relevant-document-with-a-fitting-query-148-queries).
-
-## Performance
-
-Latency was measured on the M3 Pro on a **development** workload: one query with its 20 candidates, 50 queries, three fresh-process runs per variant, 150 timed lists pooled. Tokenization is inside the timed path. Quality differences quoted next to them are from the **test** split.
-
-| Variant | Median ms per list | p95 ms | Source |
-|---|---:|---:|---|
-| ONNX Runtime CPU, FP32 | 277.0 | 317.9 | [Milestone 1](results/milestone1/benchmark_summary.json) |
-| ONNX Runtime CPU, dynamic INT8 | 163.7 | 187.9 | Milestone 1 |
-| PyTorch CPU, FP32 (same session) | 129.1 | 146.1 | Milestone 1 |
-| PyTorch CPU, FP32, dense (matched baseline) | 130.8 | 143.6 | [Milestone 2](results/milestone2/benchmark_summary.json) |
-| PyTorch CPU, FP32, uniform rank 192 | 119.3 | 132.6 | Milestone 2 |
-| PyTorch CPU, FP32, adaptive ranks | 120.0 | 136.9 | Milestone 2 |
-
-- **INT8.** Dynamic INT8 reduced ONNX Runtime median latency from 277.0 to 163.7 ms (40.9%). PyTorch CPU FP32 measured 129.1 ms in the same session, so on this machine the unquantized PyTorch model was the fastest of the three. The test INT8 − FP32 difference is +0.0029 [−0.0037, +0.0095]. No loss was detected and equivalence was not established.
-- **Low rank.** Uniform factorization reduced pooled median latency from 130.8 to 119.3 ms (8.8%). It removes 37.5% of the weights in the four targeted matrices, which is 5.67% of all parameters. Adaptive − uniform at equal total rank 768 is −0.0016 [−0.0082, +0.0047] on test: no adaptive advantage was demonstrated.
-- Compare speed only within a runtime. Memory measurements overlapped across variants and are inconclusive.
-
-![Quality against p95 latency](docs/figures/m2_quality_vs_p95.png)
-
-*Development NDCG@10 against warm p95 latency per 20-document list. Left: all measured variants on a log scale; markers show the backend, and backends are not comparable with each other. Right: the three PyTorch CPU students on a linear scale, with the three separate runs as ticks. The vertical differences in the right panel are within the bootstrap intervals.*
+- **Document overlap.** The three-seed distillation difference was −0.0081 on 148 queries sharing a relevant training abstract and +0.0120 on the other 152. This [planned sensitivity analysis](results/final/test/tables.md#overlap-sensitivity-shares-a-relevant-document-with-a-fitting-query-148-queries) used unadjusted intervals. It cannot establish why the groups differed.
+- **Quantization.** I detected no loss in test NDCG@10. Recall@10 went from 0.8189 to 0.8156, and the first result changed for 20 queries. The study did not establish equivalence.
+- **Rank allocation.** The adaptive rule moved 16 units of rank from one matrix to another. Both allocations removed 37.5% of the targeted weights, or 5.67% of all parameters. They tied on NDCG@10 for 285 queries, although 275 lists changed order. [Singular values and ranks](docs/figures/m2_ranks_and_spectra.png)
 
 ## Verify the saved results
 
-This needs Python 3.12 and NumPy. It runs on CPU in a few seconds and downloads nothing.
+From the repository root, use Python 3.12 and NumPy. The checks run on CPU without downloading model weights or scoring any queries.
 
 ```bash
 python -m pip install numpy
-```
-
-```bash
 python scripts/verify_results.py --split test
+python scripts/verify_results.py --split dev
+python reports/verify_latency.py
 ```
 
-The verifier does not import the project package. It recomputes every mean, every paired and grouped bootstrap interval and the better/worse counts from the per-query metrics, and compares them with `summary.json`. Expected output: `checks: 103; failures: 0` and `VERIFIED`. With `--split dev` it checks the development dry run (115 checks).
+| Check | What it recomputes | Expected |
+|---|---|---:|
+| [Test](results/final/test/summary.json) | Overall means, ten NDCG comparisons, query and grouped intervals, win/loss/tie counts | 103 checks |
+| [Development](results/final/dry_run_dev/summary.json) | The same checks with two extra comparisons | 115 checks |
+| [Latency](reports/verify_latency.py) | Run order, median, p95, mean and throughput across seven configurations | 1,050 timings |
 
-What this does and does not cover:
+The public ranking checks start from saved per-query metrics. Rebuilding the rankings, retrieval coverage, conditional metrics and overlap analysis requires additional inputs. The full `--frozen` check also needs local model files and the [original unredacted records](results/README.md#public-copies-that-differ-from-my-local-files).
 
-- It starts from per-query metrics. Recomputing those from raw scores needs the SciFact files and my local score files, which are not redistributed. On my machine the same script, starting from raw scores, passed 11,974 checks for the test split.
-- `--frozen` rehashes data, weights and result files against [`frozen_config.json`](results/frozen/frozen_config.json). In a public checkout it reports `NOT VERIFIED`, as expected: the data and weight files are absent, and four result files are redacted copies (listed in [`results/README.md`](results/README.md)).
-- The code is the frozen code. `git rev-parse HEAD:src HEAD:configs HEAD:scripts HEAD:pyproject.toml HEAD:uv.lock` prints the tree and blob ids recorded under `fingerprints.code.git_objects` in the frozen configuration.
+To redraw the [latency chart](reports/make_latency_figure.py) from the saved summaries, install Matplotlib and run `python reports/make_latency_figure.py`.
 
-The offline unit tests need the full environment:
+## Implementation
 
-```bash
-uv sync --extra dev
-```
+[Training loss](src/efficient_search/losses.py) · [ONNX export and quantization](src/efficient_search/export.py) · [Randomized SVD and rank allocation](src/efficient_search/compression.py) · [Evaluation](src/efficient_search/final.py) · [Tests](tests/)
 
-```bash
-uv run pytest
-```
-
-## Reproduce the pipeline
-
-Retraining needs the BEIR archive, both model checkpoints from Hugging Face and an Apple-silicon Mac. The steps are in [docs/REPRODUCING.md](docs/REPRODUCING.md). MPS training is seeded but not bitwise repeatable, so a rerun will not reproduce these numbers exactly.
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| [`docs/RESEARCH_NOTE.md`](docs/RESEARCH_NOTE.md) | Two-page note: method, results, limits |
-| [`docs/FROZEN_PROTOCOL.md`](docs/FROZEN_PROTOCOL.md) | What was frozen, and every earlier contact with test data |
-| [`docs/DATA_AND_MODELS.md`](docs/DATA_AND_MODELS.md) | Data and model attribution and licence notes |
-| [`results/final/test/`](results/final/test/) | The single test evaluation |
-| [`results/`](results/README.md) | Development results, benchmark timings, ONNX checks, manifests |
-| `src/efficient_search/` | Pipeline code |
-| `scripts/verify_results.py` | Independent verifier |
-| `configs/protocol.toml` | Fixed protocol |
-
-## Limits
-
-- One dataset, one teacher, one student architecture, three seeds, three epochs. All six runs selected the last epoch, so both arms may be undertrained.
-- 300 test queries, 45 of them retrieval misses. Intervals reflect query sampling only.
-- A fixed BM25 top-20 shortlist. 24.4% of test pairs were truncated at the 512-token limit, identically for teacher and students.
-- The low-rank study factorizes four matrices after training, without recovery fine-tuning.
-- Latency figures come from one machine and a development workload.
-
-## Data, models and licence
-
-The SciFact licence statements disagree between sources, so I do not redistribute raw text, relevance judgments, candidate lists, scores or weights. See [docs/DATA_AND_MODELS.md](docs/DATA_AND_MODELS.md) for sources and citations. I have not attached a licence to this repository's code yet.
+The [research note](docs/RESEARCH_NOTE.md) covers the design, [training curves](docs/figures/m1_training_curves.png), [quality versus p95 latency](docs/figures/m2_quality_vs_p95.png) and limits of this single-dataset study. See the [reproduction guide](docs/REPRODUCING.md) for a separate training run and [data and model attribution](docs/DATA_AND_MODELS.md) for the pinned revisions and licensing information.
