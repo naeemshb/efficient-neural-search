@@ -1,0 +1,1364 @@
+{
+  "max_abs_diff": 0.0,
+  "max_abs_raw_score_diff": 0.0,
+  "optional_rank_budgets": "budgets 512 and 1024 are development-only and are not part of the final evaluator",
+  "passed": true,
+  "raw_score_agreement": [
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "bm25"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "qwen_teacher"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "minilm_pretrained"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "supervised_seed42"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "supervised_seed43"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "supervised_seed44"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "distilled_seed42"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "distilled_seed43"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "distilled_seed44"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "onnx_fp32"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone1",
+      "variant": "onnx_int8"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone2",
+      "variant": "distilled_seed42"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone2",
+      "variant": "uniform_budget768"
+    },
+    {
+      "max_abs_score_diff": 0.0,
+      "source": "milestone2",
+      "variant": "adaptive_budget768"
+    }
+  ],
+  "rows": [
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6444277437965366,
+      "kind": "mean metric, Milestone 1",
+      "name": "bm25 ndcg@10",
+      "saved": 0.6444277437965366
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.609952676722863,
+      "kind": "mean metric, Milestone 1",
+      "name": "bm25 mrr@10",
+      "saved": 0.609952676722863
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.765424430641822,
+      "kind": "mean metric, Milestone 1",
+      "name": "bm25 recall@10",
+      "saved": 0.765424430641822
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7018826836409783,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed42 ndcg@10",
+      "saved": 0.7018826836409783
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6753943606428078,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed42 mrr@10",
+      "saved": 0.6753943606428078
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed42 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7075807261382488,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed43 ndcg@10",
+      "saved": 0.7075807261382488
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6816745538795228,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed43 mrr@10",
+      "saved": 0.6816745538795228
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.812215320910973,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed43 recall@10",
+      "saved": 0.812215320910973
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7015338786278709,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed44 ndcg@10",
+      "saved": 0.7015338786278709
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6735137533274179,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed44 mrr@10",
+      "saved": 0.6735137533274179
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.812215320910973,
+      "kind": "mean metric, Milestone 1",
+      "name": "distilled_seed44 recall@10",
+      "saved": 0.812215320910973
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6458739327074211,
+      "kind": "mean metric, Milestone 1",
+      "name": "minilm_pretrained ndcg@10",
+      "saved": 0.6458739327074211
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.620528936212166,
+      "kind": "mean metric, Milestone 1",
+      "name": "minilm_pretrained mrr@10",
+      "saved": 0.620528936212166
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7530020703933747,
+      "kind": "mean metric, Milestone 1",
+      "name": "minilm_pretrained recall@10",
+      "saved": 0.7530020703933747
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7018826836409783,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_fp32 ndcg@10",
+      "saved": 0.7018826836409783
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6753943606428078,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_fp32 mrr@10",
+      "saved": 0.6753943606428078
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_fp32 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7026418987879858,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_int8 ndcg@10",
+      "saved": 0.7026418987879858
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6771640540274081,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_int8 mrr@10",
+      "saved": 0.6771640540274081
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "onnx_int8 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.729406603484487,
+      "kind": "mean metric, Milestone 1",
+      "name": "qwen_teacher ndcg@10",
+      "saved": 0.729406603484487
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7067632850241546,
+      "kind": "mean metric, Milestone 1",
+      "name": "qwen_teacher mrr@10",
+      "saved": 0.7067632850241546
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8028985507246376,
+      "kind": "mean metric, Milestone 1",
+      "name": "qwen_teacher recall@10",
+      "saved": 0.8028985507246376
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6920351189814559,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed42 ndcg@10",
+      "saved": 0.6920351189814559
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6617815242038845,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed42 mrr@10",
+      "saved": 0.6617815242038845
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed42 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6944321554765983,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed43 ndcg@10",
+      "saved": 0.6944321554765983
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6627994676131322,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed43 mrr@10",
+      "saved": 0.6627994676131322
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed43 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6952819263171228,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed44 ndcg@10",
+      "saved": 0.6952819263171228
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6667430740412107,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed44 mrr@10",
+      "saved": 0.6667430740412107
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 1",
+      "name": "supervised_seed44 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7018826836409783,
+      "kind": "mean metric, Milestone 2",
+      "name": "dense ndcg@10",
+      "saved": 0.7018826836409783
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6753943606428078,
+      "kind": "mean metric, Milestone 2",
+      "name": "dense mrr@10",
+      "saved": 0.6753943606428078
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 2",
+      "name": "dense recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6995237435077352,
+      "kind": "mean metric, Milestone 2",
+      "name": "uniform_budget768 ndcg@10",
+      "saved": 0.6995237435077352
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6684757961155477,
+      "kind": "mean metric, Milestone 2",
+      "name": "uniform_budget768 mrr@10",
+      "saved": 0.6684757961155477
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 2",
+      "name": "uniform_budget768 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6982321036747857,
+      "kind": "mean metric, Milestone 2",
+      "name": "adaptive_budget768 ndcg@10",
+      "saved": 0.6982321036747857
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.6675515133589668,
+      "kind": "mean metric, Milestone 2",
+      "name": "adaptive_budget768 mrr@10",
+      "saved": 0.6675515133589668
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8060041407867494,
+      "kind": "mean metric, Milestone 2",
+      "name": "adaptive_budget768 recall@10",
+      "saved": 0.8060041407867494
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7439574314574315,
+      "kind": "conditional metric, Milestone 1",
+      "name": "bm25 mrr@10",
+      "saved": 0.7439574314574315
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7860065662972907,
+      "kind": "conditional metric, Milestone 1",
+      "name": "bm25 ndcg@10",
+      "saved": 0.7860065662972907
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.823776455026455,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed42 mrr@10",
+      "saved": 0.823776455026455
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8560841823196781,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed42 ndcg@10",
+      "saved": 0.8560841823196781
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8314363876863877,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed43 mrr@10",
+      "saved": 0.8314363876863877
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8630340674868034,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed43 ndcg@10",
+      "saved": 0.8630340674868034
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.821482683982684,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed44 mrr@10",
+      "saved": 0.821482683982684
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8556587459021758,
+      "kind": "conditional metric, Milestone 1",
+      "name": "distilled_seed44 ndcg@10",
+      "saved": 0.8556587459021758
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.756857263107263,
+      "kind": "conditional metric, Milestone 1",
+      "name": "minilm_pretrained mrr@10",
+      "saved": 0.756857263107263
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.7877704785295061,
+      "kind": "conditional metric, Milestone 1",
+      "name": "minilm_pretrained ndcg@10",
+      "saved": 0.7877704785295061
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.823776455026455,
+      "kind": "conditional metric, Milestone 1",
+      "name": "onnx_fp32 mrr@10",
+      "saved": 0.823776455026455
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8560841823196781,
+      "kind": "conditional metric, Milestone 1",
+      "name": "onnx_fp32 ndcg@10",
+      "saved": 0.8560841823196781
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8259349446849447,
+      "kind": "conditional metric, Milestone 1",
+      "name": "onnx_int8 mrr@10",
+      "saved": 0.8259349446849447
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8570101947338311,
+      "kind": "conditional metric, Milestone 1",
+      "name": "onnx_int8 ndcg@10",
+      "saved": 0.8570101947338311
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.862037037037037,
+      "kind": "conditional metric, Milestone 1",
+      "name": "qwen_teacher mrr@10",
+      "saved": 0.862037037037037
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8896550239469879,
+      "kind": "conditional metric, Milestone 1",
+      "name": "qwen_teacher ndcg@10",
+      "saved": 0.8896550239469879
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8071729196729197,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed42 mrr@10",
+      "saved": 0.8071729196729197
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8440731375455635,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed42 ndcg@10",
+      "saved": 0.8440731375455635
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8084145021645022,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed43 mrr@10",
+      "saved": 0.8084145021645022
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8469967956949419,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed43 ndcg@10",
+      "saved": 0.8469967956949419
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.813224506974507,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed44 mrr@10",
+      "saved": 0.813224506974507
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8480332586140665,
+      "kind": "conditional metric, Milestone 1",
+      "name": "supervised_seed44 ndcg@10",
+      "saved": 0.8480332586140665
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.823776455026455,
+      "kind": "conditional metric, Milestone 2",
+      "name": "dense mrr@10",
+      "saved": 0.823776455026455
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8560841823196781,
+      "kind": "conditional metric, Milestone 2",
+      "name": "dense ndcg@10",
+      "saved": 0.8560841823196781
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.983080808080808,
+      "kind": "conditional metric, Milestone 2",
+      "name": "dense recall@10",
+      "saved": 0.983080808080808
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8153379028379029,
+      "kind": "conditional metric, Milestone 2",
+      "name": "uniform_budget768 mrr@10",
+      "saved": 0.8153379028379029
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8532069901874648,
+      "kind": "conditional metric, Milestone 2",
+      "name": "uniform_budget768 ndcg@10",
+      "saved": 0.8532069901874648
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.983080808080808,
+      "kind": "conditional metric, Milestone 2",
+      "name": "uniform_budget768 recall@10",
+      "saved": 0.983080808080808
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.814210557960558,
+      "kind": "conditional metric, Milestone 2",
+      "name": "adaptive_budget768 mrr@10",
+      "saved": 0.814210557960558
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.8516315809972765,
+      "kind": "conditional metric, Milestone 2",
+      "name": "adaptive_budget768 ndcg@10",
+      "saved": 0.8516315809972765
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.983080808080808,
+      "kind": "conditional metric, Milestone 2",
+      "name": "adaptive_budget768 recall@10",
+      "saved": 0.983080808080808
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.812215320910973,
+      "kind": "retrieval",
+      "name": "BM25 top 20 recall",
+      "saved": 0.812215320910973
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.18012422360248448,
+      "kind": "retrieval",
+      "name": "BM25 top 20 fraction_no_hit",
+      "saved": 0.18012422360248448
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.009847564659522478,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: mean_difference",
+      "saved": 0.009847564659522478
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0014057936407942829,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: ci95_low",
+      "saved": 0.0014057936407942829
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.019797514618929157,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: ci95_high",
+      "saved": 0.019797514618929157
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0007939540604670861,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: grouped_ci95_low",
+      "saved": 0.0007939540604670861
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.020578503636356122,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: grouped_ci95_high",
+      "saved": 0.020578503636356122
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 13,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: queries_better",
+      "saved": 13
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 7,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 42: queries_worse",
+      "saved": 7
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.013148570661650481,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: mean_difference",
+      "saved": 0.013148570661650481
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.004024469312579211,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: ci95_low",
+      "saved": 0.004024469312579211
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.02427270618354919,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: ci95_high",
+      "saved": 0.02427270618354919
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0035969646539656184,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: grouped_ci95_low",
+      "saved": 0.0035969646539656184
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.02459002182113538,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: grouped_ci95_high",
+      "saved": 0.02459002182113538
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 14,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: queries_better",
+      "saved": 14
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 5,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 43: queries_worse",
+      "saved": 5
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.00625195231074799,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: mean_difference",
+      "saved": 0.00625195231074799
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.004811775085528401,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: ci95_low",
+      "saved": -0.004811775085528401
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.01765214499663931,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: ci95_high",
+      "saved": 0.01765214499663931
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.007299209148152786,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: grouped_ci95_low",
+      "saved": -0.007299209148152786
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.01822233588823788,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: grouped_ci95_high",
+      "saved": 0.01822233588823788
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 12,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: queries_better",
+      "saved": 12
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 7,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, seed 44: queries_worse",
+      "saved": 7
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.00974936254397365,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: mean_difference",
+      "saved": 0.00974936254397365
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0017700014508073643,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: ci95_low",
+      "saved": 0.0017700014508073643
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.019121486549461726,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: ci95_high",
+      "saved": 0.019121486549461726
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0008914480089367714,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: grouped_ci95_low",
+      "saved": 0.0008914480089367714
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0196264604827005,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: grouped_ci95_high",
+      "saved": 0.0196264604827005
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 22,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: queries_better",
+      "saved": 22
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 12,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled - supervised, per-query mean over seeds: queries_worse",
+      "saved": 12
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0007592151470074464,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: mean_difference",
+      "saved": 0.0007592151470074464
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0066317879054475885,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: ci95_low",
+      "saved": -0.0066317879054475885
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.007934795881521111,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: ci95_high",
+      "saved": 0.007934795881521111
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.006362905258492315,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: grouped_ci95_low",
+      "saved": -0.006362905258492315
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.00781703088430177,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: grouped_ci95_high",
+      "saved": 0.00781703088430177
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 11,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: queries_better",
+      "saved": 11
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 8,
+      "kind": "comparison, Milestone 1",
+      "name": "ONNX INT8 - ONNX FP32: queries_worse",
+      "saved": 8
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0012916398329493428,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: mean_difference",
+      "saved": -0.0012916398329493428
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0034342252950104422,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: ci95_low",
+      "saved": -0.0034342252950104422
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.00022547551142548426,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: ci95_high",
+      "saved": 0.00022547551142548426
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0035206059309614013,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: grouped_ci95_low",
+      "saved": -0.0035206059309614013
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.00022408528344637844,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: grouped_ci95_high",
+      "saved": 0.00022408528344637844
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 2,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: queries_better",
+      "saved": 2
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 4,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: queries_worse",
+      "saved": 4
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 142,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: lists_with_any_order_change",
+      "saved": 142
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 3,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: lists_with_top1_change",
+      "saved": 3
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.9850931677018633,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - uniform, total rank 768: mean_top10_overlap",
+      "saved": 0.9850931677018633
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0835326707770658,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: mean_difference",
+      "saved": 0.0835326707770658
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.05023562521154155,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: ci95_low",
+      "saved": 0.05023562521154155
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.11963092879239973,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: ci95_high",
+      "saved": 0.11963092879239973
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.04386557556654476,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: grouped_ci95_low",
+      "saved": 0.04386557556654476
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.12779496435694707,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: grouped_ci95_high",
+      "saved": 0.12779496435694707
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 39,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: queries_better",
+      "saved": 39
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 6,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - MiniLM pretrained: queries_worse",
+      "saved": 6
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0275239198435087,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): mean_difference",
+      "saved": 0.0275239198435087
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0014815878694702292,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): ci95_low",
+      "saved": 0.0014815878694702292
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.05437746061820571,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): ci95_high",
+      "saved": 0.05437746061820571
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0008622858849558694,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): grouped_ci95_low",
+      "saved": 0.0008622858849558694
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.05650952190761755,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): grouped_ci95_high",
+      "saved": 0.05650952190761755
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 21,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): queries_better",
+      "saved": 21
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 15,
+      "kind": "comparison, Milestone 1",
+      "name": "Qwen teacher - distilled seed 42 (descriptive): queries_worse",
+      "saved": 15
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0023589401332431426,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): mean_difference",
+      "saved": -0.0023589401332431426
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.019262124042617474,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): ci95_low",
+      "saved": -0.019262124042617474
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.014238443923469504,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): ci95_high",
+      "saved": 0.014238443923469504
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.025197404358251477,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): grouped_ci95_low",
+      "saved": -0.025197404358251477
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.023818903851727836,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): grouped_ci95_high",
+      "saved": 0.023818903851727836
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 16,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): queries_better",
+      "saved": 16
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 11,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): queries_worse",
+      "saved": 11
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 161,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): lists_with_any_order_change",
+      "saved": 161
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 31,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): lists_with_top1_change",
+      "saved": 31
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.9130434782608695,
+      "kind": "comparison, Milestone 2",
+      "name": "uniform - dense, total rank 768 (descriptive): mean_top10_overlap",
+      "saved": 0.9130434782608695
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.0036505799661924842,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): mean_difference",
+      "saved": -0.0036505799661924842
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.02055093313218287,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): ci95_low",
+      "saved": -0.02055093313218287
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.013089550004440792,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): ci95_high",
+      "saved": 0.013089550004440792
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": -0.026788405299826058,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): grouped_ci95_low",
+      "saved": -0.026788405299826058
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.022638724742228132,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): grouped_ci95_high",
+      "saved": 0.022638724742228132
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 16,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): queries_better",
+      "saved": 16
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 13,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): queries_worse",
+      "saved": 13
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 161,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): lists_with_any_order_change",
+      "saved": 161
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 30,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): lists_with_top1_change",
+      "saved": 30
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.9142857142857144,
+      "kind": "comparison, Milestone 2",
+      "name": "adaptive - dense, total rank 768 (descriptive): mean_top10_overlap",
+      "saved": 0.9142857142857144
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.05600875093355711,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: mean_difference",
+      "saved": 0.05600875093355711
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.031200319077775672,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: ci95_low",
+      "saved": 0.031200319077775672
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.08389662621891905,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: ci95_high",
+      "saved": 0.08389662621891905
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.02270150676053869,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: grouped_ci95_low",
+      "saved": 0.02270150676053869
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.09762488506933717,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: grouped_ci95_high",
+      "saved": 0.09762488506933717
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 32,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: queries_better",
+      "saved": 32
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 9,
+      "kind": "comparison, Milestone 1",
+      "name": "distilled seed 42 - MiniLM pretrained: queries_worse",
+      "saved": 9
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.04616118627403463,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: mean_difference",
+      "saved": 0.04616118627403463
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.021257911482066752,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: ci95_low",
+      "saved": 0.021257911482066752
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.07321956182027146,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: ci95_high",
+      "saved": 0.07321956182027146
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.014256425055052422,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: grouped_ci95_low",
+      "saved": 0.014256425055052422
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.08361187188922924,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: grouped_ci95_high",
+      "saved": 0.08361187188922924
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 31,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: queries_better",
+      "saved": 31
+    },
+    {
+      "abs_diff": 0,
+      "dry_run": 12,
+      "kind": "comparison, Milestone 1",
+      "name": "supervised seed 42 - MiniLM pretrained: queries_worse",
+      "saved": 12
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "bm25",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "distilled_seed42",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "distilled_seed43",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "distilled_seed44",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "minilm_pretrained",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "onnx_fp32",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "onnx_int8",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "qwen_teacher",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "supervised_seed42",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "supervised_seed43",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 1",
+      "name": "supervised_seed44",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 2",
+      "name": "dense",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 2",
+      "name": "uniform_budget768",
+      "saved": 0.0
+    },
+    {
+      "abs_diff": 0.0,
+      "dry_run": 0.0,
+      "kind": "per-query metrics, Milestone 2",
+      "name": "adaptive_budget768",
+      "saved": 0.0
+    }
+  ],
+  "saved_comparisons_not_covered": [],
+  "tolerance": 1e-09,
+  "values_compared": 182,
+  "worst": {
+    "abs_diff": 0.0,
+    "dry_run": 0.6444277437965366,
+    "kind": "mean metric, Milestone 1",
+    "name": "bm25 ndcg@10",
+    "saved": 0.6444277437965366
+  }
+}

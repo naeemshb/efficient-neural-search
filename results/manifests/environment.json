@@ -1,0 +1,24 @@
+{
+  "cpu": "Apple M3 Pro",
+  "machine": "arm64",
+  "macos": "26.5.2",
+  "memory_gib": 18.0,
+  "mps_available": true,
+  "mps_built": true,
+  "mps_forward_backward_ok": true,
+  "numpy": "2.5.5",
+  "onnx": "1.24.0",
+  "onnx_default_opset": 29,
+  "onnxruntime": "1.32.0",
+  "onnxruntime_providers": [
+    "CoreMLExecutionProvider",
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "power_source": "Now drawing from 'AC Power'",
+  "python": "3.12.5",
+  "scipy": "1.18.1",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "translated_by_rosetta": false
+}

@@ -1,0 +1,221 @@
+{
+  "environment": {
+    "load_average_before": "{ 1.42 1.28 1.43 }",
+    "low_power_mode": "lowpowermode         0",
+    "power": "Now drawing from 'AC Power'"
+  },
+  "note": "repeated requests describe local performance; they are not independent quality observations",
+  "suite": "milestone1",
+  "variants": {
+    "onnx_fp32": {
+      "peak_rss_mib_max": 938.078125,
+      "peak_rss_mib_per_run": [
+        925.140625,
+        922.28125,
+        938.078125
+      ],
+      "per_run": [
+        {
+          "lists": 50,
+          "lists_per_second": 3.8770250935830095,
+          "mean_ms": 257.92972082,
+          "p50_ms": 261.308021,
+          "p95_ms": 286.2039997
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 3.4503187882089676,
+          "mean_ms": 289.82829164,
+          "p50_ms": 290.5518745,
+          "p95_ms": 325.6623356
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 3.4899374929608125,
+          "mean_ms": 286.5380832800001,
+          "p50_ms": 290.3072295,
+          "p95_ms": 316.69638764999996
+        }
+      ],
+      "pooled": {
+        "lists": 150,
+        "lists_per_second": 3.595845665967158,
+        "mean_ms": 278.09869858,
+        "p50_ms": 276.9692705,
+        "p95_ms": 317.9392125
+      },
+      "settings": {
+        "batch_pairs": 4,
+        "description": "distilled MiniLM seed 42, ONNX Runtime CPU, FP32",
+        "device": "cpu",
+        "dtype": "float32",
+        "graph_optimization": "ORT default (all)",
+        "inter_op_threads": 1,
+        "intra_op_threads": 4,
+        "model_file": "model_fp32.onnx",
+        "padding": "longest in batch",
+        "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+        "provider": "CPUExecutionProvider",
+        "runtime": "onnxruntime",
+        "variant": "onnx_fp32",
+        "warmup_lists": 5
+      }
+    },
+    "onnx_int8": {
+      "peak_rss_mib_max": 924.75,
+      "peak_rss_mib_per_run": [
+        907.09375,
+        893.890625,
+        924.75
+      ],
+      "per_run": [
+        {
+          "lists": 50,
+          "lists_per_second": 6.327588794134149,
+          "mean_ms": 158.03808252000002,
+          "p50_ms": 160.0193125,
+          "p95_ms": 179.1969099
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 5.7991321244796685,
+          "mean_ms": 172.43959588,
+          "p50_ms": 173.5794375,
+          "p95_ms": 194.41603125
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 6.2182480715618675,
+          "mean_ms": 160.81699998000002,
+          "p50_ms": 163.290292,
+          "p95_ms": 180.08412675
+        }
+      ],
+      "pooled": {
+        "lists": 150,
+        "lists_per_second": 6.106314869707586,
+        "mean_ms": 163.76489279333333,
+        "p50_ms": 163.6530415,
+        "p95_ms": 187.92489389999997
+      },
+      "settings": {
+        "batch_pairs": 4,
+        "description": "distilled MiniLM seed 42, ONNX Runtime CPU, dynamic INT8",
+        "device": "cpu",
+        "dtype": "int8 weights, dynamic activations",
+        "graph_optimization": "ORT default (all)",
+        "inter_op_threads": 1,
+        "intra_op_threads": 4,
+        "model_file": "model_int8.onnx",
+        "padding": "longest in batch",
+        "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+        "provider": "CPUExecutionProvider",
+        "runtime": "onnxruntime",
+        "variant": "onnx_int8",
+        "warmup_lists": 5
+      }
+    },
+    "teacher_mps": {
+      "peak_rss_mib_max": 3953.046875,
+      "peak_rss_mib_per_run": [
+        3935.765625,
+        3953.046875,
+        3940.5625
+      ],
+      "per_run": [
+        {
+          "lists": 50,
+          "lists_per_second": 0.3453464884594376,
+          "mean_ms": 2895.64258916,
+          "p50_ms": 2854.2424995,
+          "p95_ms": 3333.7124253
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 0.34500944593951244,
+          "mean_ms": 2898.4713658399996,
+          "p50_ms": 2859.8837495,
+          "p95_ms": 3335.6683814
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 0.3452195746986998,
+          "mean_ms": 2896.7071200200003,
+          "p50_ms": 2857.2936664999997,
+          "p95_ms": 3335.3688899500003
+        }
+      ],
+      "pooled": {
+        "lists": 150,
+        "lists_per_second": 0.34519178039723897,
+        "mean_ms": 2896.94035834,
+        "p50_ms": 2856.2884784999997,
+        "p95_ms": 3335.85663125
+      },
+      "settings": {
+        "batch_pairs": 1,
+        "description": "Qwen3-Reranker-0.6B, PyTorch MPS, FP32",
+        "device": "mps",
+        "dtype": "float32",
+        "mps_driver_allocated_mib": 2712.703125,
+        "padding": "none (batch of one)",
+        "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+        "runtime": "pytorch",
+        "variant": "teacher_mps",
+        "warmup_lists": 5
+      }
+    },
+    "torch_cpu_distilled": {
+      "peak_rss_mib_max": 674.3125,
+      "peak_rss_mib_per_run": [
+        669.59375,
+        674.3125,
+        651.890625
+      ],
+      "per_run": [
+        {
+          "lists": 50,
+          "lists_per_second": 7.710705635245472,
+          "mean_ms": 129.68981664,
+          "p50_ms": 129.0577085,
+          "p95_ms": 146.10312485
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 7.7548163318590895,
+          "mean_ms": 128.9521192,
+          "p50_ms": 130.106125,
+          "p95_ms": 146.46949565
+        },
+        {
+          "lists": 50,
+          "lists_per_second": 7.741454415709232,
+          "mean_ms": 129.17469332000002,
+          "p50_ms": 129.05127099999999,
+          "p95_ms": 144.59159780000002
+        }
+      ],
+      "pooled": {
+        "lists": 150,
+        "lists_per_second": 7.73561465504436,
+        "mean_ms": 129.27220972,
+        "p50_ms": 129.09281299999998,
+        "p95_ms": 146.10312485
+      },
+      "settings": {
+        "batch_pairs": 4,
+        "description": "distilled MiniLM seed 42, PyTorch CPU, FP32",
+        "device": "cpu",
+        "dtype": "float32",
+        "inter_op_threads": 1,
+        "intra_op_threads": 4,
+        "padding": "longest in batch",
+        "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+        "runtime": "pytorch",
+        "variant": "torch_cpu_distilled",
+        "warmup_lists": 5
+      }
+    }
+  },
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

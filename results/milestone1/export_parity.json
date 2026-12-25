@@ -1,0 +1,50 @@
+{
+  "allclose": true,
+  "atol": 0.0001,
+  "batch_size": 6,
+  "checker": "passed",
+  "checkpoint": "artifacts/checkpoints/distilled_seed42",
+  "exporter": "torch.onnx.export(dynamo=True)",
+  "file_bytes": 62833077,
+  "final_batch_size": 4,
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch",
+        "sequence"
+      ]
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch",
+        "sequence"
+      ]
+    },
+    {
+      "name": "token_type_ids",
+      "shape": [
+        "batch",
+        "sequence"
+      ]
+    }
+  ],
+  "ir_version": 10,
+  "max_abs_logit_error": 2.1457672119140625e-05,
+  "mean_top10_overlap": 1.0,
+  "opset": {
+    "ai.onnx": 20
+  },
+  "outputs": [
+    "logits"
+  ],
+  "pairs_compared": 3220,
+  "queries_with_any_ranking_change": 0,
+  "rtol": 0.0001,
+  "sequence_length_range": [
+    89,
+    509
+  ],
+  "sha256": "886d443296f902e9dcfe18d17b8f07e4c117019c7662877a94458445e34af00a"
+}

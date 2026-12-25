@@ -1,0 +1,33 @@
+{
+  "bm25": {
+    "b": 0.75,
+    "k1": 1.5,
+    "top_k": 20
+  },
+  "splits": {
+    "dev": {
+      "fingerprint": "4aebe9616b6648cacbc39029d0ec148fee0a21982857b337fddbddc19f07bfce",
+      "queries": 161,
+      "recall@20": {
+        "fraction_no_hit": 0.18012422360248448,
+        "queries": 161,
+        "recall": 0.812215320910973
+      }
+    },
+    "fit": {
+      "fingerprint": "e5e876e2295678d42cd039a4664c2568d62c761af30e51d68c92ab922c56ceea",
+      "queries": 646,
+      "recall@20": {
+        "fraction_no_hit": 0.15479876160990713,
+        "queries": 646,
+        "recall": 0.8320433436532507
+      }
+    },
+    "test": {
+      "fingerprint": "dc559b22b93fd9fd7ea4f036644ee5035bbc1edf51f886dedfde3395c7e3118f",
+      "queries": 300
+    }
+  },
+  "tie_break": "ascending document id (string order)",
+  "tokenizer": "lowercase \\w+ Unicode word tokens, no stemming"
+}

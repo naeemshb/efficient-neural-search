@@ -1,0 +1,203 @@
+{
+  "cpu_inference_ok": true,
+  "file_bytes_fp32": 62833077,
+  "file_bytes_int8": 51737580,
+  "integer_weight_count": 14,
+  "integer_weight_elements": 3686784,
+  "integer_weight_tensors": {
+    "inner.bert.pooler.dense.weight_Transposed_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "inner.classifier.weight_Transposed_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        1
+      ]
+    },
+    "val_100_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_146_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_150_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        1536
+      ]
+    },
+    "val_152_quantized": {
+      "dtype": "int8",
+      "shape": [
+        1536,
+        384
+      ]
+    },
+    "val_156_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_164_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_172_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_216_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_220_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        1536
+      ]
+    },
+    "val_222_quantized": {
+      "dtype": "int8",
+      "shape": [
+        1536,
+        384
+      ]
+    },
+    "val_84_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "val_92_quantized": {
+      "dtype": "int8",
+      "shape": [
+        384,
+        384
+      ]
+    }
+  },
+  "onnxruntime": "1.32.0",
+  "op_counts_fp32": {
+    "Add": 20,
+    "And": 2,
+    "Cast": 1,
+    "Concat": 7,
+    "Expand": 2,
+    "Gather": 4,
+    "GatherND": 1,
+    "Gelu": 2,
+    "Gemm": 2,
+    "GreaterOrEqual": 1,
+    "IsNaN": 2,
+    "LayerNormalization": 5,
+    "MatMul": 16,
+    "Max": 1,
+    "Mul": 4,
+    "Range": 2,
+    "Reshape": 12,
+    "Shape": 5,
+    "Slice": 7,
+    "Softmax": 2,
+    "Squeeze": 2,
+    "Tanh": 1,
+    "Transpose": 10,
+    "Unsqueeze": 7,
+    "Where": 3
+  },
+  "op_counts_int8": {
+    "Add": 22,
+    "And": 2,
+    "Cast": 15,
+    "Concat": 7,
+    "DynamicQuantizeLinear": 10,
+    "Expand": 2,
+    "Gather": 4,
+    "GatherND": 1,
+    "Gelu": 2,
+    "GreaterOrEqual": 1,
+    "IsNaN": 2,
+    "LayerNormalization": 5,
+    "MatMul": 4,
+    "MatMulInteger": 14,
+    "Max": 1,
+    "Mul": 32,
+    "Range": 2,
+    "Reshape": 12,
+    "Shape": 5,
+    "Slice": 7,
+    "Softmax": 2,
+    "Squeeze": 2,
+    "Tanh": 1,
+    "Transpose": 10,
+    "Unsqueeze": 7,
+    "Where": 3
+  },
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "remaining_float_matrix_bytes": 47671296,
+  "remaining_ops_of_quantized_types": [
+    {
+      "has_constant_weight": false,
+      "name": "node_MatMul_128",
+      "op": "MatMul"
+    },
+    {
+      "has_constant_weight": false,
+      "name": "node_scaled_dot_product_attention",
+      "op": "MatMul"
+    },
+    {
+      "has_constant_weight": false,
+      "name": "node_MatMul_194",
+      "op": "MatMul"
+    },
+    {
+      "has_constant_weight": false,
+      "name": "node_scaled_dot_product_attention_1",
+      "op": "MatMul"
+    }
+  ],
+  "settings": {
+    "activations": "quantized at run time per tensor (DynamicQuantizeLinear, uint8)",
+    "method": "onnxruntime.quantization.quantize_dynamic",
+    "op_types_to_quantize": [
+      "MatMul",
+      "Gemm"
+    ],
+    "per_channel": false,
+    "preprocessing": "none",
+    "reduce_range": false,
+    "weight_type": "QInt8"
+  },
+  "sha256_int8": "fba7fd7de84e4d6d8e917350925d817614ab20db358682a15d27bcff709582b6",
+  "source": "artifacts/onnx/distilled_seed42/model_fp32.onnx"
+}

@@ -1,0 +1,153 @@
+{
+  "benchmark": {
+    "cpu_inter_op_threads": 1,
+    "cpu_intra_op_threads": 4,
+    "queries": 50,
+    "runs": 3,
+    "seed": 42,
+    "student_batch_pairs": 4,
+    "teacher_batch_pairs": 1,
+    "warmup_lists": 5
+  },
+  "bm25": {
+    "b": 0.75,
+    "k1": 1.5,
+    "top_k": 20
+  },
+  "candidate_fingerprints": {
+    "dev": "4aebe9616b6648cacbc39029d0ec148fee0a21982857b337fddbddc19f07bfce",
+    "fit": "e5e876e2295678d42cd039a4664c2568d62c761af30e51d68c92ab922c56ceea",
+    "test": "dc559b22b93fd9fd7ea4f036644ee5035bbc1edf51f886dedfde3395c7e3118f"
+  },
+  "dataset_archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "evaluation": {
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 2026,
+    "not_included": "optional rank budgets 512 and 1024 stay development-only",
+    "planned_comparisons": [
+      "distilled - supervised, seed 42 (primary for question 1), plus seeds 43 and 44 and the per-query seed mean",
+      "ONNX INT8 - ONNX FP32 (question 2)",
+      "adaptive - uniform at total rank 768 (question 3)",
+      "Qwen teacher - pretrained MiniLM",
+      "Qwen teacher - distilled seed 42 (descriptive)",
+      "uniform - dense and adaptive - dense (descriptive)"
+    ],
+    "primary_metric": "NDCG@10 over all queries; a retrieval miss scores zero",
+    "rows": [
+      "BM25",
+      "Qwen teacher",
+      "MiniLM pretrained",
+      "supervised seeds 42/43/44",
+      "distilled seeds 42/43/44",
+      "ONNX FP32",
+      "ONNX INT8",
+      "uniform rank 192",
+      "adaptive ranks"
+    ],
+    "secondary_metrics": [
+      "MRR@10",
+      "Recall@10",
+      "retrieval Recall@20",
+      "conditional metrics on queries with a relevant candidate"
+    ],
+    "sensitivity_analyses": [
+      "grouped bootstrap over claims that share evidence or wording",
+      "test queries with and without a relevant document that is also relevant for a fitting query"
+    ],
+    "split": "official test, 300 queries, BM25 top 20, all queries kept"
+  },
+  "git_commit": "0e32b150c58f4799aace625f3d1f7af6fccca3c0",
+  "inference": {
+    "onnx_students": "ONNX Runtime CPU, batches of 4 pairs in candidate order",
+    "pytorch_students": "CPU FP32, batches of 20 pairs for quality scoring",
+    "teacher": "MPS FP32, one pair at a time",
+    "token_ceiling": 512
+  },
+  "lowrank": {
+    "adaptive_max_rank": 288,
+    "adaptive_min_rank": 64,
+    "adaptive_step": 16,
+    "exact_check_matrix_index": 0,
+    "ranks": {
+      "adaptive": {
+        "bert.encoder.layer.0.intermediate.dense": 192,
+        "bert.encoder.layer.0.output.dense": 176,
+        "bert.encoder.layer.1.intermediate.dense": 208,
+        "bert.encoder.layer.1.output.dense": 192
+      },
+      "uniform": {
+        "bert.encoder.layer.0.intermediate.dense": 192,
+        "bert.encoder.layer.0.output.dense": 192,
+        "bert.encoder.layer.1.intermediate.dense": 192,
+        "bert.encoder.layer.1.output.dense": 192
+      }
+    },
+    "source": "distilled_seed42",
+    "svd_niter": 3,
+    "svd_q": 304,
+    "svd_seed_base": 42,
+    "target_pattern": "^bert\\.encoder\\.layer\\.\\d+\\.(intermediate|output)\\.dense$",
+    "total_rank": 768,
+    "uniform_rank": 192
+  },
+  "protocol_file_sha256": "cf47f3b01d197261ae9a98ab2862359425988fdb61be559abc00c2351fcfd4de",
+  "rule": "each frozen variant is scored once on the test split; nothing is tuned on test outcomes",
+  "selected_epochs": {
+    "distilled_seed42": 3,
+    "distilled_seed43": 3,
+    "distilled_seed44": 3,
+    "supervised_seed42": 3,
+    "supervised_seed43": 3,
+    "supervised_seed44": 3
+  },
+  "split_fingerprint": "295f1f653f9debc5785cf0bfeff20d88b5685f559a0e7d25de35c3eede9e39cb",
+  "status": "PROPOSED - awaiting review; no test evaluation has been run",
+  "student": {
+    "max_length": 512,
+    "model": "cross-encoder/ms-marco-MiniLM-L2-v2",
+    "revision": "1b5cd67b15209f24824c50370e0397743aa9b787"
+  },
+  "teacher": {
+    "instruction": "Given a scientific claim, retrieve an abstract that provides evidence supporting or refuting the claim.",
+    "max_length": 512,
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "protocol_fingerprint": "9d6c294066bab0ff804834abb3d2d8aca368963ea7209ae86e12668e7a512682",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "runtime": {
+      "batch_size": 1,
+      "device": "mps",
+      "dtype": "float32"
+    }
+  },
+  "training": {
+    "alpha": 0.5,
+    "device": "mps",
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "list_size": 10,
+    "lr_schedule": "constant",
+    "max_grad_norm": 1.0,
+    "queries_per_update": 8,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "source_seed": 42,
+    "temperature": 2.0,
+    "weight_decay": 0.01
+  },
+  "uncommitted_changes": [],
+  "weights_sha256": {
+    "adaptive_budget768": "95cc438b4597ca9d7588e689aac100c4232db394bb2a8ede19b5a281e4cafb77",
+    "distilled_seed42": "19fb2c9f38dcf52392e74f1f615e4b884297baa5df0ba17b770714b250efc0ed",
+    "distilled_seed43": "48a8e9b9e52d4fc525e8d9c0fb5f8d7841379bf94ca5a8288c292a8fb38750bf",
+    "distilled_seed44": "37e3a0ce80ac35055515b5fdd410db4d3938db76470dbdf11b67c4a0ee021f80",
+    "onnx_fp32": "886d443296f902e9dcfe18d17b8f07e4c117019c7662877a94458445e34af00a",
+    "onnx_int8": "fba7fd7de84e4d6d8e917350925d817614ab20db358682a15d27bcff709582b6",
+    "supervised_seed42": "6da50aa1d2b72507ac15085f0ea77b6860b7c673838c862e9fbef0214aa0ff82",
+    "supervised_seed43": "fb4a5ba0e02fdec1b56f60d2fdd09ba0e770f2258c4ae284d214c4fb7afe5c8a",
+    "supervised_seed44": "a619637cddc2a5b0db432cbaff0be852e77ba4d2220449b3a4f0effa31799651",
+    "uniform_budget768": "52955b64e677670c90247dfb3c16914ff66a3163b3cbe34aa0a52a1eddd07e4a"
+  }
+}

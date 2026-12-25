@@ -1,0 +1,57 @@
+{
+  "budget_total_rank": 1024,
+  "kind": "uniform",
+  "matrices": [
+    {
+      "bias": true,
+      "factor_weights": 491520,
+      "path": "bert.encoder.layer.0.intermediate.dense",
+      "rank": 256,
+      "relative_frobenius_error": 0.2908542925421291,
+      "retained_spectral_energy": 0.9154038201966671,
+      "shape": [
+        1536,
+        384
+      ]
+    },
+    {
+      "bias": true,
+      "factor_weights": 491520,
+      "path": "bert.encoder.layer.0.output.dense",
+      "rank": 256,
+      "relative_frobenius_error": 0.2582496070618146,
+      "retained_spectral_energy": 0.933307296329271,
+      "shape": [
+        384,
+        1536
+      ]
+    },
+    {
+      "bias": true,
+      "factor_weights": 491520,
+      "path": "bert.encoder.layer.1.intermediate.dense",
+      "rank": 256,
+      "relative_frobenius_error": 0.3039415961090188,
+      "retained_spectral_energy": 0.9076195533055745,
+      "shape": [
+        1536,
+        384
+      ]
+    },
+    {
+      "bias": true,
+      "factor_weights": 491520,
+      "path": "bert.encoder.layer.1.output.dense",
+      "rank": 256,
+      "relative_frobenius_error": 0.26204428622082215,
+      "retained_spectral_energy": 0.9313327942866713,
+      "shape": [
+        384,
+        1536
+      ]
+    }
+  ],
+  "source_checkpoint": "distilled_seed42",
+  "variant": "uniform_budget1024",
+  "weights_sha256": "735c696d9e0e9b94d33aa9759c5d93597215ac75ab66fd3de295e47da7140121"
+}

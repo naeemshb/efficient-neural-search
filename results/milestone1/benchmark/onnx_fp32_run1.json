@@ -1,0 +1,228 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, ONNX Runtime CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "graph_optimization": "ORT default (all)",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "model_file": "model_fp32.onnx",
+  "padding": "longest in batch",
+  "peak_rss_mib": 922.28125,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "provider": "CPUExecutionProvider",
+  "run": 1,
+  "runtime": "onnxruntime",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 3.4503187882089676,
+    "mean_ms": 289.82829164,
+    "p50_ms": 290.5518745,
+    "p95_ms": 325.6623356
+  },
+  "timings": [
+    {
+      "ms": 266.024708,
+      "query_id": "1135"
+    },
+    {
+      "ms": 314.304792,
+      "query_id": "620"
+    },
+    {
+      "ms": 329.214125,
+      "query_id": "867"
+    },
+    {
+      "ms": 317.507875,
+      "query_id": "1069"
+    },
+    {
+      "ms": 296.525959,
+      "query_id": "9"
+    },
+    {
+      "ms": 276.508083,
+      "query_id": "426"
+    },
+    {
+      "ms": 251.406375,
+      "query_id": "688"
+    },
+    {
+      "ms": 306.131292,
+      "query_id": "1138"
+    },
+    {
+      "ms": 324.858625,
+      "query_id": "1360"
+    },
+    {
+      "ms": 304.634,
+      "query_id": "757"
+    },
+    {
+      "ms": 323.3535,
+      "query_id": "1209"
+    },
+    {
+      "ms": 275.207333,
+      "query_id": "473"
+    },
+    {
+      "ms": 275.508,
+      "query_id": "703"
+    },
+    {
+      "ms": 297.914375,
+      "query_id": "1315"
+    },
+    {
+      "ms": 326.319917,
+      "query_id": "1042"
+    },
+    {
+      "ms": 313.252584,
+      "query_id": "488"
+    },
+    {
+      "ms": 305.608167,
+      "query_id": "389"
+    },
+    {
+      "ms": 298.533667,
+      "query_id": "778"
+    },
+    {
+      "ms": 267.099791,
+      "query_id": "679"
+    },
+    {
+      "ms": 298.057958,
+      "query_id": "134"
+    },
+    {
+      "ms": 304.516333,
+      "query_id": "1103"
+    },
+    {
+      "ms": 272.445708,
+      "query_id": "182"
+    },
+    {
+      "ms": 232.987625,
+      "query_id": "428"
+    },
+    {
+      "ms": 277.648459,
+      "query_id": "812"
+    },
+    {
+      "ms": 289.967292,
+      "query_id": "21"
+    },
+    {
+      "ms": 276.071584,
+      "query_id": "177"
+    },
+    {
+      "ms": 298.605875,
+      "query_id": "1009"
+    },
+    {
+      "ms": 292.987917,
+      "query_id": "89"
+    },
+    {
+      "ms": 270.524584,
+      "query_id": "357"
+    },
+    {
+      "ms": 290.310833,
+      "query_id": "1190"
+    },
+    {
+      "ms": 258.868541,
+      "query_id": "1387"
+    },
+    {
+      "ms": 314.257125,
+      "query_id": "14"
+    },
+    {
+      "ms": 267.78575,
+      "query_id": "250"
+    },
+    {
+      "ms": 305.326875,
+      "query_id": "1133"
+    },
+    {
+      "ms": 295.395709,
+      "query_id": "383"
+    },
+    {
+      "ms": 294.229208,
+      "query_id": "1114"
+    },
+    {
+      "ms": 280.098458,
+      "query_id": "1000"
+    },
+    {
+      "ms": 286.436833,
+      "query_id": "572"
+    },
+    {
+      "ms": 293.985416,
+      "query_id": "504"
+    },
+    {
+      "ms": 286.541,
+      "query_id": "173"
+    },
+    {
+      "ms": 234.414166,
+      "query_id": "444"
+    },
+    {
+      "ms": 282.141042,
+      "query_id": "397"
+    },
+    {
+      "ms": 264.365416,
+      "query_id": "509"
+    },
+    {
+      "ms": 269.508791,
+      "query_id": "942"
+    },
+    {
+      "ms": 286.701334,
+      "query_id": "108"
+    },
+    {
+      "ms": 314.699375,
+      "query_id": "272"
+    },
+    {
+      "ms": 290.792916,
+      "query_id": "779"
+    },
+    {
+      "ms": 273.5425,
+      "query_id": "542"
+    },
+    {
+      "ms": 289.983208,
+      "query_id": "594"
+    },
+    {
+      "ms": 328.303583,
+      "query_id": "541"
+    }
+  ],
+  "variant": "onnx_fp32",
+  "warmup_lists": 5,
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

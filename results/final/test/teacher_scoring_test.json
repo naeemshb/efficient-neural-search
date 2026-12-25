@@ -1,0 +1,26 @@
+{
+  "all_finite": true,
+  "limit": null,
+  "lists": 300,
+  "pairs": 6000,
+  "pairs_scored_this_run": 6000,
+  "peak_rss_mib": 4039.90625,
+  "protocol_fingerprint": "9d6c294066bab0ff804834abb3d2d8aca368963ea7209ae86e12668e7a512682",
+  "runtime": {
+    "batch_size": 1,
+    "device": "mps",
+    "dtype": "float32"
+  },
+  "score_max": 8.24514102935791,
+  "score_min": -14.787761688232422,
+  "scoring_seconds_this_run": 869.781687384977,
+  "seconds_per_pair_mean": 0.14496361456416282,
+  "spans": {
+    "pairs": 6000,
+    "student_tokens_mean": 350.9485,
+    "teacher_tokens_mean": 414.0725,
+    "truncated_pairs": 1465,
+    "truncation_rate": 0.24416666666666667
+  },
+  "split": "test"
+}

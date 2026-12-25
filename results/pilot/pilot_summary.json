@@ -1,0 +1,91 @@
+{
+  "disk_mib": {
+    ".venv": 975.3046875,
+    "artifacts": 0.953125,
+    "data": 11.75390625,
+    "results": 0.0703125
+  },
+  "estimates": {
+    "fit_lists": 646,
+    "fit_lists_longer_than_10": 0,
+    "fit_positives_added_from_outside_bm25_top20": 129,
+    "measurement_assumption": "3 fresh-process runs x (5 warm-up + 50 timed) lists; one teacher variant and six student variants at the pretrained PyTorch CPU speed; process start-up and model load not included",
+    "measurement_minutes": 10.183875796875753,
+    "teacher_pairs_remaining": {
+      "dev": 2220,
+      "fit": 6300,
+      "test": 6000,
+      "total": 14520
+    },
+    "teacher_scoring_minutes": 34.97768723423337,
+    "teacher_seconds_per_pair": 0.14453589766212138,
+    "training_minutes_one_seed_pair": 7.169996526300167,
+    "training_minutes_three_seed_pairs": 21.509989578900502
+  },
+  "mean_metrics_all_queries": {
+    "bm25": {
+      "mrr@10": 0.5441904761904762,
+      "ndcg@10": 0.582697157628687,
+      "recall@10": 0.7066666666666666
+    },
+    "minilm_pretrained": {
+      "mrr@10": 0.567579365079365,
+      "ndcg@10": 0.598005020270289,
+      "recall@10": 0.7166666666666666
+    },
+    "qwen_teacher": {
+      "mrr@10": 0.6545555555555554,
+      "ndcg@10": 0.6854490297677388,
+      "recall@10": 0.7733333333333333
+    }
+  },
+  "ndcg@10_on_queries_with_a_retrieved_positive": {
+    "bm25": 0.7283714470358588,
+    "minilm_pretrained": 0.7475062753378612,
+    "qwen_teacher": 0.8568112872096736
+  },
+  "ndcg_differences": {
+    "minilm_pretrained - bm25": {
+      "ci95_high": 0.08468824597044236,
+      "ci95_low": -0.048710066809384285,
+      "mean_difference": 0.015307862641601982,
+      "queries": 50,
+      "samples": 10000,
+      "seed": 2026
+    },
+    "qwen_teacher - bm25": {
+      "ci95_high": 0.1570202042475626,
+      "ci95_low": 0.054474997109345696,
+      "mean_difference": 0.10275187213905186,
+      "queries": 50,
+      "samples": 10000,
+      "seed": 2026
+    },
+    "qwen_teacher - minilm_pretrained": {
+      "ci95_high": 0.14859774965187597,
+      "ci95_low": 0.030144079507606992,
+      "mean_difference": 0.08744400949744989,
+      "queries": 50,
+      "samples": 10000,
+      "seed": 2026
+    }
+  },
+  "pairs": 1000,
+  "queries": 50,
+  "queries_with_a_retrieved_positive": 40,
+  "retrieval_bm25_top20": {
+    "fraction_no_hit": 0.2,
+    "queries": 50,
+    "recall": 0.7933333333333333
+  },
+  "scope": "pilot on development queries; not a final result",
+  "spans": {
+    "pairs": 1000,
+    "student_tokens_mean": 348.576,
+    "teacher_tokens_mean": 412.736,
+    "truncated_pairs": 256,
+    "truncation_rate": 0.256
+  },
+  "split_fingerprint": "295f1f653f9debc5785cf0bfeff20d88b5685f559a0e7d25de35c3eede9e39cb",
+  "teacher_protocol_fingerprint": "9d6c294066bab0ff804834abb3d2d8aca368963ea7209ae86e12668e7a512682"
+}

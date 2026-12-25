@@ -1,0 +1,558 @@
+{
+  "approved_proposal_sha256": "df0eb04ee55acbc24af0d407a45c452cf594b2e8d65d70dbddfa77ad1f324b17",
+  "code_commit": "12e88f7c6ed32e9c303a4c8c8ad5464afb46368b",
+  "development_dry_run": {
+    "max_abs_diff": 0.0,
+    "max_abs_raw_score_diff": 0.0,
+    "passed": true,
+    "values_compared_with_saved_results": 182
+  },
+  "evaluation": {
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 2026,
+    "not_included": "optional rank budgets 512 and 1024 stay development-only",
+    "planned_comparisons": [
+      "distilled - supervised, seed 42",
+      "distilled - supervised, seed 43",
+      "distilled - supervised, seed 44",
+      "distilled - supervised, per-query mean over seeds",
+      "ONNX INT8 - ONNX FP32",
+      "adaptive - uniform, total rank 768",
+      "Qwen teacher - MiniLM pretrained",
+      "Qwen teacher - distilled seed 42 (descriptive)",
+      "uniform - dense, total rank 768 (descriptive)",
+      "adaptive - dense, total rank 768 (descriptive)"
+    ],
+    "planned_comparisons_as_reviewed": [
+      "distilled - supervised, seed 42 (primary for question 1), plus seeds 43 and 44 and the per-query seed mean",
+      "ONNX INT8 - ONNX FP32 (question 2)",
+      "adaptive - uniform at total rank 768 (question 3)",
+      "Qwen teacher - pretrained MiniLM",
+      "Qwen teacher - distilled seed 42 (descriptive)",
+      "uniform - dense and adaptive - dense (descriptive)"
+    ],
+    "primary_metric": "NDCG@10 over all queries; a retrieval miss scores zero",
+    "secondary_metrics": [
+      "MRR@10",
+      "Recall@10",
+      "retrieval Recall@20",
+      "conditional metrics on queries with a relevant candidate"
+    ],
+    "sensitivity_analyses": [
+      "grouped bootstrap over claims that share evidence or wording",
+      "test queries with and without a relevant document that is also relevant for a fitting query"
+    ],
+    "split": "official test, 300 queries, original BM25 top 20 lists, all queries kept",
+    "variants": {
+      "adaptive_budget768": "distilled seed 42 factorized at ranks 192/176/208/192, PyTorch CPU FP32, batches of 20 pairs",
+      "bm25": "BM25 retrieval order, no reranking",
+      "distilled_seed42": "MiniLM-L2 distilled, PyTorch CPU FP32, batches of 20 pairs",
+      "distilled_seed43": "MiniLM-L2 distilled, PyTorch CPU FP32, batches of 20 pairs",
+      "distilled_seed44": "MiniLM-L2 distilled, PyTorch CPU FP32, batches of 20 pairs",
+      "minilm_pretrained": "MiniLM-L2 pretrained, PyTorch CPU FP32, batches of 20 pairs",
+      "onnx_fp32": "distilled seed 42, ONNX Runtime CPU FP32, batches of 4 pairs in candidate order",
+      "onnx_int8": "distilled seed 42, ONNX Runtime CPU dynamic INT8, batches of 4 pairs in candidate order",
+      "qwen_teacher": "Qwen3-Reranker-0.6B, PyTorch MPS FP32, one pair at a time, cached scores",
+      "supervised_seed42": "MiniLM-L2 supervised, PyTorch CPU FP32, batches of 20 pairs",
+      "supervised_seed43": "MiniLM-L2 supervised, PyTorch CPU FP32, batches of 20 pairs",
+      "supervised_seed44": "MiniLM-L2 supervised, PyTorch CPU FP32, batches of 20 pairs",
+      "uniform_budget768": "distilled seed 42 factorized at rank 192 x 4, PyTorch CPU FP32, batches of 20 pairs"
+    }
+  },
+  "fingerprints": {
+    "checkpoints": {
+      "model_config_sha256": {
+        "artifacts/checkpoints/distilled_seed42/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/checkpoints/distilled_seed43/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/checkpoints/distilled_seed44/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/checkpoints/supervised_seed42/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/checkpoints/supervised_seed43/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/checkpoints/supervised_seed44/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/lowrank/adaptive_budget768/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "artifacts/lowrank/uniform_budget768/config.json": "e58cac1bf2346574f7742fbd8cd031cf776065f637af3c2360c6aba1bf29b114",
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+        "hf://cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787/config.json": "7868e36c3024c21f7a3ac64e058b36898a331035784cce7ec1496b434aa44c4f"
+      },
+      "selected_epochs": {
+        "distilled_seed42": 3,
+        "distilled_seed43": 3,
+        "distilled_seed44": 3,
+        "supervised_seed42": 3,
+        "supervised_seed43": 3,
+        "supervised_seed44": 3
+      },
+      "source_checkpoint": "distilled_seed42",
+      "weight_files": {
+        "adaptive_budget768": "artifacts/lowrank/adaptive_budget768/model.safetensors",
+        "distilled_seed42": "artifacts/checkpoints/distilled_seed42/model.safetensors",
+        "distilled_seed43": "artifacts/checkpoints/distilled_seed43/model.safetensors",
+        "distilled_seed44": "artifacts/checkpoints/distilled_seed44/model.safetensors",
+        "onnx_fp32": "artifacts/onnx/distilled_seed42/model_fp32.onnx",
+        "onnx_int8": "artifacts/onnx/distilled_seed42/model_int8.onnx",
+        "supervised_seed42": "artifacts/checkpoints/supervised_seed42/model.safetensors",
+        "supervised_seed43": "artifacts/checkpoints/supervised_seed43/model.safetensors",
+        "supervised_seed44": "artifacts/checkpoints/supervised_seed44/model.safetensors",
+        "uniform_budget768": "artifacts/lowrank/uniform_budget768/model.safetensors"
+      },
+      "weights_sha256": {
+        "adaptive_budget768": "95cc438b4597ca9d7588e689aac100c4232db394bb2a8ede19b5a281e4cafb77",
+        "distilled_seed42": "19fb2c9f38dcf52392e74f1f615e4b884297baa5df0ba17b770714b250efc0ed",
+        "distilled_seed43": "48a8e9b9e52d4fc525e8d9c0fb5f8d7841379bf94ca5a8288c292a8fb38750bf",
+        "distilled_seed44": "37e3a0ce80ac35055515b5fdd410db4d3938db76470dbdf11b67c4a0ee021f80",
+        "minilm_pretrained": "88f11fa671e11c53b5cfe88bb6594139ec4991eaf8cf6a10bd61c9abbc4f691a",
+        "onnx_fp32": "886d443296f902e9dcfe18d17b8f07e4c117019c7662877a94458445e34af00a",
+        "onnx_int8": "fba7fd7de84e4d6d8e917350925d817614ab20db358682a15d27bcff709582b6",
+        "qwen_teacher": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+        "supervised_seed42": "6da50aa1d2b72507ac15085f0ea77b6860b7c673838c862e9fbef0214aa0ff82",
+        "supervised_seed43": "fb4a5ba0e02fdec1b56f60d2fdd09ba0e770f2258c4ae284d214c4fb7afe5c8a",
+        "supervised_seed44": "a619637cddc2a5b0db432cbaff0be852e77ba4d2220449b3a4f0effa31799651",
+        "uniform_budget768": "52955b64e677670c90247dfb3c16914ff66a3163b3cbe34aa0a52a1eddd07e4a"
+      }
+    },
+    "code": {
+      "git_objects": {
+        "configs": "91b7a5656fa16f73cdd1b597de2a4f2beeeea16d",
+        "pyproject.toml": "f76e3f6d073e26421d309b3921af39c9c9a3ca4e",
+        "scripts": "b1d0f03840aa69a54b9451f905b9fa7df2edf599",
+        "src": "2882733cb9f78d78b7f772ef26eba80d8f2be85b",
+        "uv.lock": "5acefd6be3446994c09cc84071923bbc56c3e01c"
+      }
+    },
+    "dataset": {
+      "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+      "candidate_files_sha256": {
+        "artifacts/candidates/bm25_top20_dev.jsonl": "87c7995201d79867dfa69aff134e9dc57b782af9d481271c3cff58d88c3c74df",
+        "artifacts/candidates/bm25_top20_fit.jsonl": "e43754daec82cc780f4a99fbceea68417bd94a5567718bebce067581176f20ad",
+        "artifacts/candidates/bm25_top20_test.jsonl": "a5db87d0bc40f1b46c46552b661364b77c6d1c10ab85cf3386e38913b1ecf47d"
+      },
+      "candidate_fingerprints": {
+        "dev": "4aebe9616b6648cacbc39029d0ec148fee0a21982857b337fddbddc19f07bfce",
+        "fit": "e5e876e2295678d42cd039a4664c2568d62c761af30e51d68c92ab922c56ceea",
+        "test": "dc559b22b93fd9fd7ea4f036644ee5035bbc1edf51f886dedfde3395c7e3118f"
+      },
+      "dev_queries": 161,
+      "extracted_files_sha256": {
+        "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+        "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+        "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+        "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+      },
+      "fit_queries": 646,
+      "split_fingerprint": "295f1f653f9debc5785cf0bfeff20d88b5685f559a0e7d25de35c3eede9e39cb",
+      "test_queries": 300
+    },
+    "dependencies": {
+      "machine": "arm64",
+      "packages": {
+        "huggingface-hub": "2.8.0",
+        "numpy": "2.5.5",
+        "onnx": "1.24.0",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "rank-bm25": "0.2.2",
+        "safetensors": "0.8.0",
+        "scipy": "1.18.1",
+        "tokenizers": "0.23.3",
+        "torch": "2.16.0",
+        "transformers": "5.27.1"
+      },
+      "python": "3.12.5",
+      "uv_lock_sha256": "13c58054b528eaa68c05fc81ada6f0421d070f6624fe4d312819b0bd44ac29aa"
+    },
+    "factorization": {
+      "source_checkpoint": "distilled_seed42",
+      "source_matches_compression_record": true,
+      "source_weights_sha256": "19fb2c9f38dcf52392e74f1f615e4b884297baa5df0ba17b770714b250efc0ed",
+      "svd": {
+        "svd_niter": 3,
+        "svd_q": 304,
+        "svd_seed_base": 42
+      },
+      "target_paths": [
+        "bert.encoder.layer.0.intermediate.dense",
+        "bert.encoder.layer.0.output.dense",
+        "bert.encoder.layer.1.intermediate.dense",
+        "bert.encoder.layer.1.output.dense"
+      ],
+      "total_rank": 768,
+      "variants": {
+        "adaptive": {
+          "factor_tensor_shapes": {
+            "bert.encoder.layer.0.intermediate.dense.0.weight": [
+              192,
+              384
+            ],
+            "bert.encoder.layer.0.intermediate.dense.1.bias": [
+              1536
+            ],
+            "bert.encoder.layer.0.intermediate.dense.1.weight": [
+              1536,
+              192
+            ],
+            "bert.encoder.layer.0.output.dense.0.weight": [
+              176,
+              1536
+            ],
+            "bert.encoder.layer.0.output.dense.1.bias": [
+              384
+            ],
+            "bert.encoder.layer.0.output.dense.1.weight": [
+              384,
+              176
+            ],
+            "bert.encoder.layer.1.intermediate.dense.0.weight": [
+              208,
+              384
+            ],
+            "bert.encoder.layer.1.intermediate.dense.1.bias": [
+              1536
+            ],
+            "bert.encoder.layer.1.intermediate.dense.1.weight": [
+              1536,
+              208
+            ],
+            "bert.encoder.layer.1.output.dense.0.weight": [
+              192,
+              1536
+            ],
+            "bert.encoder.layer.1.output.dense.1.bias": [
+              384
+            ],
+            "bert.encoder.layer.1.output.dense.1.weight": [
+              384,
+              192
+            ]
+          },
+          "factor_weights": 1474560,
+          "manifest_weights_hash_matches_file": true,
+          "rank_manifest_sha256": "63ffb9ec625f231c8e2d21121c1ad90e6662fd2095a5b3db7a3687e4a0606afb",
+          "ranks": {
+            "bert.encoder.layer.0.intermediate.dense": 192,
+            "bert.encoder.layer.0.output.dense": 176,
+            "bert.encoder.layer.1.intermediate.dense": 208,
+            "bert.encoder.layer.1.output.dense": 192
+          },
+          "ranks_match_compression_record": true,
+          "structure_fingerprint": "529cd084e6365c5249d77ef25f93a156b2a403a774539e40ca029dfc51a23cf9",
+          "total_rank": 768
+        },
+        "uniform": {
+          "factor_tensor_shapes": {
+            "bert.encoder.layer.0.intermediate.dense.0.weight": [
+              192,
+              384
+            ],
+            "bert.encoder.layer.0.intermediate.dense.1.bias": [
+              1536
+            ],
+            "bert.encoder.layer.0.intermediate.dense.1.weight": [
+              1536,
+              192
+            ],
+            "bert.encoder.layer.0.output.dense.0.weight": [
+              192,
+              1536
+            ],
+            "bert.encoder.layer.0.output.dense.1.bias": [
+              384
+            ],
+            "bert.encoder.layer.0.output.dense.1.weight": [
+              384,
+              192
+            ],
+            "bert.encoder.layer.1.intermediate.dense.0.weight": [
+              192,
+              384
+            ],
+            "bert.encoder.layer.1.intermediate.dense.1.bias": [
+              1536
+            ],
+            "bert.encoder.layer.1.intermediate.dense.1.weight": [
+              1536,
+              192
+            ],
+            "bert.encoder.layer.1.output.dense.0.weight": [
+              192,
+              1536
+            ],
+            "bert.encoder.layer.1.output.dense.1.bias": [
+              384
+            ],
+            "bert.encoder.layer.1.output.dense.1.weight": [
+              384,
+              192
+            ]
+          },
+          "factor_weights": 1474560,
+          "manifest_weights_hash_matches_file": true,
+          "rank_manifest_sha256": "2bb7abe10fb5e4d5e03036c39d7e7fe3754b53f23cb552e5774a2489944bbceb",
+          "ranks": {
+            "bert.encoder.layer.0.intermediate.dense": 192,
+            "bert.encoder.layer.0.output.dense": 192,
+            "bert.encoder.layer.1.intermediate.dense": 192,
+            "bert.encoder.layer.1.output.dense": 192
+          },
+          "ranks_match_compression_record": true,
+          "structure_fingerprint": "00392e95c3893fa3fd1a6d26bb133697bd65ae84efc65f6c1f0cd76c80c2b1de",
+          "total_rank": 768
+        }
+      }
+    },
+    "inputs": {
+      "dev": {
+        "candidates_fingerprint": "4aebe9616b6648cacbc39029d0ec148fee0a21982857b337fddbddc19f07bfce",
+        "candidates_per_query": [
+          20
+        ],
+        "max_student_tokens": 509,
+        "max_teacher_tokens": 512,
+        "pairs": 3220,
+        "queries": 161,
+        "query_ids_sha256": "c03ef713f4af82a22b96253fdccc73c8c46c7aab2dfc64570a2ce080deb51ea9",
+        "text_span_fingerprint": "4108a6adbe06493ccd310b53affdd9a99dcf0f3ce73c55f548236672babcaedd",
+        "truncated_pairs": 758,
+        "variants_sharing_these_inputs": [
+          "bm25",
+          "qwen_teacher",
+          "minilm_pretrained",
+          "supervised_seed42",
+          "supervised_seed43",
+          "supervised_seed44",
+          "distilled_seed42",
+          "distilled_seed43",
+          "distilled_seed44",
+          "onnx_fp32",
+          "onnx_int8",
+          "uniform_budget768",
+          "adaptive_budget768"
+        ]
+      },
+      "test": {
+        "candidates_fingerprint": "dc559b22b93fd9fd7ea4f036644ee5035bbc1edf51f886dedfde3395c7e3118f",
+        "candidates_per_query": [
+          20
+        ],
+        "max_student_tokens": 509,
+        "max_teacher_tokens": 512,
+        "pairs": 6000,
+        "queries": 300,
+        "query_ids_sha256": "0861fbc593d5af63b9e7988bf98f56e50be1ce6a28fb96653ae56079023779e6",
+        "text_span_fingerprint": "50cf36976695515feec91d92f8f6216f0d51cfcf498a3b5334b7e0b988e51e38",
+        "truncated_pairs": 1465,
+        "variants_sharing_these_inputs": [
+          "bm25",
+          "qwen_teacher",
+          "minilm_pretrained",
+          "supervised_seed42",
+          "supervised_seed43",
+          "supervised_seed44",
+          "distilled_seed42",
+          "distilled_seed43",
+          "distilled_seed44",
+          "onnx_fp32",
+          "onnx_int8",
+          "uniform_budget768",
+          "adaptive_budget768"
+        ]
+      }
+    },
+    "protocol_file_sha256": "cf47f3b01d197261ae9a98ab2862359425988fdb61be559abc00c2351fcfd4de",
+    "saved_results_sha256": {
+      "results/final/dry_run_dev/per_query.json": "9081dee4e676406efacfcbf0d125321bc706f002ee5d773adfce6adc0a12a378",
+      "results/final/dry_run_dev/reproduction_check.json": "cc365c90bb067c0a1b6cdacdf4c1deceb3342e8f5135c1a49e13973168016e11",
+      "results/final/dry_run_dev/summary.json": "332579d4645eb115441a7d7af3ec3b8e48cba039e22527b3bd0df4f5115a90f4",
+      "results/manifests/candidates.json": "f1a13b13e6eaa34f566dcf52b45fe45c3127189f35016ad1ff76420fb745bd90",
+      "results/manifests/dataset.json": "4f9829d00e6e820e45c576ecc7597b079a3a8c06ffb0d0538ccb657fb5af14d2",
+      "results/manifests/environment.json": "9d42b29f08ae8b3e85bcd1ac2f97b8c05926c4649ca8ffe79e18c9c549e649ae",
+      "results/manifests/split.json": "ba05dab9b5f50a0e8bc0481085c2d16dd729977bcc9e9119a17243157ab6ff74",
+      "results/milestone1/benchmark/onnx_fp32_run0.json": "ff74762eecf218b11315423c96d760482c1ed7216b540372060c5ba3eb990d6a",
+      "results/milestone1/benchmark/onnx_fp32_run1.json": "e89bb941bfc00b4faeb7e09596d7d55c3a4def5a80f211e5f8e43bd60820e73c",
+      "results/milestone1/benchmark/onnx_fp32_run2.json": "862c88785d595ec3d16853408496216d5555b373c0b2e64bebb56e48ef23259e",
+      "results/milestone1/benchmark/onnx_int8_run0.json": "b7ac8e08a6e6255a8a1c579d561095ae36858670f95b4edabd29672a1fa6c843",
+      "results/milestone1/benchmark/onnx_int8_run1.json": "ab3939020344cd9fbbcefc19fcd8ce2684d8d240e66372e9d080cb5ede9e8bb3",
+      "results/milestone1/benchmark/onnx_int8_run2.json": "814a8dbcdf3c8172e6eaddac8528ad9692764b33a85dc49d33b755d1012039c8",
+      "results/milestone1/benchmark/teacher_mps_run0.json": "9a7d01eddd09562295af113b7dbebb6fcdf36e5e108d5cc5f8085f13d5ae5fcf",
+      "results/milestone1/benchmark/teacher_mps_run1.json": "280379694706aa8649274f79bc06252908ea044dbbf8f0d8d59b0a61c69d48bb",
+      "results/milestone1/benchmark/teacher_mps_run2.json": "1c52082e4f8e89db2cc4de1f97c8de49a7f2f7027cb601a0c42a3418c9eb70a5",
+      "results/milestone1/benchmark/torch_cpu_distilled_run0.json": "a07a1320cd6b7616b6e39ee62ff0a688fb92e84e6fa51a581b7e4b12d4501b9c",
+      "results/milestone1/benchmark/torch_cpu_distilled_run1.json": "d250169085a6cd153638b8d3c6721a4438c1332d2a9843b1ba839d8675a2a52b",
+      "results/milestone1/benchmark/torch_cpu_distilled_run2.json": "35c8281e948dcb854434bc65d06927bc2953fe57b7ecd2a18332bf943e236681",
+      "results/milestone1/benchmark_first_attempt_background_load/benchmark_summary.json": "f06265be9972ae124ffac09bb561046916f6a793c9395d67ef882f464a5545aa",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_fp32_run0.json": "4c534ac1d9e5d2c1ad3eddd40c5d826826d71ee9b1fab1fad43499c8b2667905",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_fp32_run1.json": "6a56996e5a49bde3e96f036e8a17e40c3d5879ce02f202e596e79f67c2c94d12",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_fp32_run2.json": "8455b6cace0ef17fe174633460c64d56ae7667e6fe124d7674b72001ae9b0a7d",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_int8_run0.json": "abb65119fecffba4483a363d22060b2bd291235d55d427c99cb67b0f00a40ceb",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_int8_run1.json": "364aa149619359225551caa560c499c730c23d267393fb09817e85d70e09acea",
+      "results/milestone1/benchmark_first_attempt_background_load/onnx_int8_run2.json": "fc742f1ba84f514ab095ade6c340c9728d3e229d441ec531bf767afe8958e075",
+      "results/milestone1/benchmark_first_attempt_background_load/teacher_mps_run0.json": "cf4cbc6af326d1fcf5bdbdf8a1f67570afda130e07ae25ced86969c1f8c5e191",
+      "results/milestone1/benchmark_first_attempt_background_load/teacher_mps_run1.json": "d5ae539efb26ad2c92d67eed4753df1832ef69db51dbc1749ebdd43cf6973d8f",
+      "results/milestone1/benchmark_first_attempt_background_load/teacher_mps_run2.json": "b29dc287229a5d65064b734e6c15dfbd5a6cd08888c9107b7f6243ad17d8c05e",
+      "results/milestone1/benchmark_first_attempt_background_load/torch_cpu_distilled_run0.json": "ee685a28c48faa5a03c3474f1c018a3957b1ee181767a65cac8138be7a121ca4",
+      "results/milestone1/benchmark_first_attempt_background_load/torch_cpu_distilled_run1.json": "078ab50bb385ddae6f77766b805722afb1c4ba645e00124112d715c5334b8e83",
+      "results/milestone1/benchmark_first_attempt_background_load/torch_cpu_distilled_run2.json": "d8c012b8abc1f830de2eb8edc6857277b7cb77ff1242e34abeb1c603a526fe05",
+      "results/milestone1/benchmark_summary.json": "3f7c320e6620531f06b7db93b59e8b565b58b06b01bac2fe211fce6aaf5654d8",
+      "results/milestone1/dev_per_query.json": "677ee063b9f4df97a6f52394f9d79a9163a3996d7eb18f9f9fa1d3e9a47d165e",
+      "results/milestone1/dev_summary.json": "a2eb483aad3a9e9ea7c05758c532c91be8a135457b564f6b219c64eaad962530",
+      "results/milestone1/export_parity.json": "41dbdfe9a2ec68bf964811046845d1c9096bbca62ac078840d67faa444669418",
+      "results/milestone1/model_bytes.json": "c25244e4805b69d29771727c3087c9f90b0ffc5c3555e24f9c6ce18c1c568fd7",
+      "results/milestone1/quantization.json": "c536c4354d509cb853034601094a3e1030f95223975170b838155e5faf3c72be",
+      "results/milestone1/teacher_scoring_dev.json": "c8f168a2d14b1825d9655dfcbc957a5bcb169e990859173c3678eb3b44a52138",
+      "results/milestone1/teacher_scoring_fit.json": "04820b646acd8d54664233d770522f4b0e452bcdf916746b0a388d899fc56f85",
+      "results/milestone1/train_distilled_seed42.json": "aa458429c4eac2a13207a35137bf04509f77ead26d47a0e1a4fbd76bb00ef724",
+      "results/milestone1/train_distilled_seed43.json": "a8974c34346141cecc5bbbef2b99442cfcc4327c948c3b98c0a0cd3c662297bc",
+      "results/milestone1/train_distilled_seed44.json": "2a46b2e40e5bcf60ab628fed0d4a39c87969d2a6aab8328f651f2aadf4668ed7",
+      "results/milestone1/train_supervised_seed42.json": "659795e4f0887d6cf761f15e219640eb0a542fa5a1c14474f1d2abaa63845f19",
+      "results/milestone1/train_supervised_seed43.json": "11d61b784c893b9b40e7b1fc72eaf64c1e327854ccad9ff409394e9d5f3e12f4",
+      "results/milestone1/train_supervised_seed44.json": "1077047d3fa06ae466203865a3cce2fbcc0d3e1f44136d9bea6df754ee8365be",
+      "results/milestone2/benchmark/torch_cpu_adaptive_run0.json": "513c7c875ee49b4a16fbbfa8f70639eef8ad5338884d404f3e712420c64809cf",
+      "results/milestone2/benchmark/torch_cpu_adaptive_run1.json": "9febdadafe4c2a9b1e357150f64cb681cc57a14788bba19cc81923a4fcd17c8f",
+      "results/milestone2/benchmark/torch_cpu_adaptive_run2.json": "59c08c85477a6eb734feafa068ca4c3d6fcb71087c147c6fd12ab6d81cc51b57",
+      "results/milestone2/benchmark/torch_cpu_dense_run0.json": "42e8a0d54bb60cd5114d0cfd605b8238f3d66c9efaa94dea8d9dc30e89d1eb97",
+      "results/milestone2/benchmark/torch_cpu_dense_run1.json": "a023445f0a1ef06a7890a2a00ec7950ef95755ec23e6439753b6aab9189036e1",
+      "results/milestone2/benchmark/torch_cpu_dense_run2.json": "8a3bb11e969b61f1bd64831d057669794bf27ddf79c6b561dde22315e5847106",
+      "results/milestone2/benchmark/torch_cpu_uniform_run0.json": "58b4f993364d9d947f28264f52a0ceaa8f22a7a8a7ecebcc185b7d82cbc95b99",
+      "results/milestone2/benchmark/torch_cpu_uniform_run1.json": "042835d1dc0c4aeeb3554922a75e9a7bfbbb03c677d7bd84bf2a8635df99cd59",
+      "results/milestone2/benchmark/torch_cpu_uniform_run2.json": "b5abfb7b0b80fa4c76468c551a602b843906b153273bfcd19ead8ecfa28f5848",
+      "results/milestone2/benchmark_summary.json": "1e234ee9d3afb6c9374103591d028ecf77dddce3c8688305344a3d7de3f75f9b",
+      "results/milestone2/compression_budget1024.json": "3c70aca848992576fa5848cbe291adfd6bf6578b78d37b5c2d66d450752d3fbb",
+      "results/milestone2/compression_budget512.json": "41ffb1e86998c7dab1cc5a598fa82bbaa9f17972335e7441f75a485814f9763b",
+      "results/milestone2/compression_budget768.json": "02508512fb7f61b1406d403845b863b0702e91e4d18435fc731dcf1cbaadc82d",
+      "results/milestone2/dev_per_query.json": "a5b9e5d99f4cbe6620be63265be2d997340b9e7c3dae5ef73018a47c57d056aa",
+      "results/milestone2/dev_summary.json": "822b228831313d9d7e57a149cb8ab04d563689803d43ceea1624d5459653f71b",
+      "results/pilot/pilot_per_query.json": "3f0cd57d72db924b4be13c5c44345386708ff235073e38dfb32a11ea0a51f857",
+      "results/pilot/pilot_summary.json": "df48a97afbcb942049eff9f4675c4280440a29aadaf92bd1b4afe9042a094d14",
+      "results/pilot/smoke_stage.json": "c74097791742186a2899be200bdd0a6e0a1fcbe849d1f34b9358664bf580bfc0",
+      "results/pilot/student_stage.json": "44a0d1036a0432f11dca021d3be0510ba1e00a29c8425fc29a15bfe2c79b2227",
+      "results/pilot/teacher_stage.json": "a7a3172de1c0811eca282f8ff0db610853ea807e564f9f3b25ce9d0459bac350"
+    },
+    "teacher_protocol": {
+      "fingerprint": "9d6c294066bab0ff804834abb3d2d8aca368963ea7209ae86e12668e7a512682",
+      "runtime": {
+        "batch_size": 1,
+        "device": "mps",
+        "dtype": "float32"
+      }
+    },
+    "tokenizers": {
+      "student_files_sha256": {
+        "hf://cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787/special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+        "hf://cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "hf://cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787/tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8",
+        "hf://cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "student_probe_encoding_sha256": "1b80c777eca0381bdedc76257dce6029b64675a41edb46095bd094adf9869e32",
+      "teacher_files_sha256": {
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "hf://Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "teacher_probe_encoding_sha256": "35e0c59ca9245a2cab34bdfa65469a61e5e9808b84583af1c6aee0fc86eb363b",
+      "token_ceiling": {
+        "student": 512,
+        "teacher": 512
+      }
+    }
+  },
+  "frozen_on": "2026-12-24",
+  "head_at_freeze": "2e7cff14e24b76b819efdbc59ae4e9673ce958cd",
+  "rules": [
+    "each of the 13 variants is scored once on the same 300 test queries and the same 20 candidates per query",
+    "test judgments are read only by the final evaluator, after all scores are written",
+    "nothing is selected, tuned or retrained on test outcomes",
+    "the evaluator refuses to run if any fingerprint below differs from the local files"
+  ],
+  "settings": {
+    "benchmark": {
+      "cpu_inter_op_threads": 1,
+      "cpu_intra_op_threads": 4,
+      "queries": 50,
+      "runs": 3,
+      "seed": 42,
+      "student_batch_pairs": 4,
+      "teacher_batch_pairs": 1,
+      "warmup_lists": 5
+    },
+    "bm25": {
+      "b": 0.75,
+      "k1": 1.5,
+      "top_k": 20
+    },
+    "inference": {
+      "onnx_students": "ONNX Runtime CPU, batches of 4 pairs in candidate order",
+      "pytorch_students": "CPU FP32, batches of 20 pairs for quality scoring",
+      "teacher": "MPS FP32, one pair at a time",
+      "token_ceiling": 512
+    },
+    "lowrank": {
+      "adaptive_max_rank": 288,
+      "adaptive_min_rank": 64,
+      "adaptive_step": 16,
+      "exact_check_matrix_index": 0,
+      "ranks": {
+        "adaptive": {
+          "bert.encoder.layer.0.intermediate.dense": 192,
+          "bert.encoder.layer.0.output.dense": 176,
+          "bert.encoder.layer.1.intermediate.dense": 208,
+          "bert.encoder.layer.1.output.dense": 192
+        },
+        "uniform": {
+          "bert.encoder.layer.0.intermediate.dense": 192,
+          "bert.encoder.layer.0.output.dense": 192,
+          "bert.encoder.layer.1.intermediate.dense": 192,
+          "bert.encoder.layer.1.output.dense": 192
+        }
+      },
+      "source": "distilled_seed42",
+      "svd_niter": 3,
+      "svd_q": 304,
+      "svd_seed_base": 42,
+      "target_pattern": "^bert\\.encoder\\.layer\\.\\d+\\.(intermediate|output)\\.dense$",
+      "total_rank": 768,
+      "uniform_rank": 192
+    },
+    "student": {
+      "max_length": 512,
+      "model": "cross-encoder/ms-marco-MiniLM-L2-v2",
+      "revision": "1b5cd67b15209f24824c50370e0397743aa9b787"
+    },
+    "teacher": {
+      "instruction": "Given a scientific claim, retrieve an abstract that provides evidence supporting or refuting the claim.",
+      "max_length": 512,
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "protocol_fingerprint": "9d6c294066bab0ff804834abb3d2d8aca368963ea7209ae86e12668e7a512682",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "runtime": {
+        "batch_size": 1,
+        "device": "mps",
+        "dtype": "float32"
+      }
+    },
+    "training": {
+      "alpha": 0.5,
+      "device": "mps",
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "list_size": 10,
+      "lr_schedule": "constant",
+      "max_grad_norm": 1.0,
+      "queries_per_update": 8,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "source_seed": 42,
+      "temperature": 2.0,
+      "weight_decay": 0.01
+    }
+  },
+  "status": "FROZEN - no official test pair has been scored and no test evaluation has been run",
+  "test_split_state_at_freeze": {
+    "teacher_cache_rows": 9680,
+    "test_pairs_in_teacher_cache": 0,
+    "test_result_files": [],
+    "test_score_files": []
+  }
+}

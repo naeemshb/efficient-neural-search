@@ -1,0 +1,227 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, uniform rank 192, PyTorch CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "padding": "longest in batch",
+  "peak_rss_mib": 670.140625,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "run": 2,
+  "runtime": "pytorch",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 8.435842408741664,
+    "mean_ms": 118.54180668000001,
+    "p50_ms": 119.4411455,
+    "p95_ms": 132.07501455
+  },
+  "timings": [
+    {
+      "ms": 117.431417,
+      "query_id": "108"
+    },
+    {
+      "ms": 112.063709,
+      "query_id": "703"
+    },
+    {
+      "ms": 111.765875,
+      "query_id": "177"
+    },
+    {
+      "ms": 132.711333,
+      "query_id": "1209"
+    },
+    {
+      "ms": 110.230916,
+      "query_id": "250"
+    },
+    {
+      "ms": 112.022166,
+      "query_id": "942"
+    },
+    {
+      "ms": 115.678708,
+      "query_id": "542"
+    },
+    {
+      "ms": 124.226084,
+      "query_id": "134"
+    },
+    {
+      "ms": 121.926208,
+      "query_id": "572"
+    },
+    {
+      "ms": 120.76475,
+      "query_id": "757"
+    },
+    {
+      "ms": 111.324125,
+      "query_id": "509"
+    },
+    {
+      "ms": 119.376666,
+      "query_id": "1114"
+    },
+    {
+      "ms": 123.609041,
+      "query_id": "620"
+    },
+    {
+      "ms": 106.674334,
+      "query_id": "1135"
+    },
+    {
+      "ms": 119.757209,
+      "query_id": "594"
+    },
+    {
+      "ms": 108.962958,
+      "query_id": "679"
+    },
+    {
+      "ms": 112.313459,
+      "query_id": "182"
+    },
+    {
+      "ms": 114.344334,
+      "query_id": "397"
+    },
+    {
+      "ms": 116.102208,
+      "query_id": "9"
+    },
+    {
+      "ms": 121.838875,
+      "query_id": "778"
+    },
+    {
+      "ms": 117.373209,
+      "query_id": "1190"
+    },
+    {
+      "ms": 105.023666,
+      "query_id": "1387"
+    },
+    {
+      "ms": 117.482166,
+      "query_id": "1315"
+    },
+    {
+      "ms": 122.657084,
+      "query_id": "389"
+    },
+    {
+      "ms": 127.56425,
+      "query_id": "488"
+    },
+    {
+      "ms": 100.596375,
+      "query_id": "688"
+    },
+    {
+      "ms": 126.6945,
+      "query_id": "14"
+    },
+    {
+      "ms": 127.801125,
+      "query_id": "1069"
+    },
+    {
+      "ms": 127.361875,
+      "query_id": "1138"
+    },
+    {
+      "ms": 109.87075,
+      "query_id": "426"
+    },
+    {
+      "ms": 121.901417,
+      "query_id": "779"
+    },
+    {
+      "ms": 116.889333,
+      "query_id": "812"
+    },
+    {
+      "ms": 122.93675,
+      "query_id": "383"
+    },
+    {
+      "ms": 118.191625,
+      "query_id": "173"
+    },
+    {
+      "ms": 92.708792,
+      "query_id": "428"
+    },
+    {
+      "ms": 128.937916,
+      "query_id": "272"
+    },
+    {
+      "ms": 135.496083,
+      "query_id": "1042"
+    },
+    {
+      "ms": 121.489709,
+      "query_id": "1009"
+    },
+    {
+      "ms": 121.654917,
+      "query_id": "504"
+    },
+    {
+      "ms": 130.293667,
+      "query_id": "867"
+    },
+    {
+      "ms": 140.034208,
+      "query_id": "541"
+    },
+    {
+      "ms": 123.333666,
+      "query_id": "1103"
+    },
+    {
+      "ms": 97.307583,
+      "query_id": "444"
+    },
+    {
+      "ms": 120.832666,
+      "query_id": "89"
+    },
+    {
+      "ms": 128.914084,
+      "query_id": "1133"
+    },
+    {
+      "ms": 131.297292,
+      "query_id": "1360"
+    },
+    {
+      "ms": 117.759084,
+      "query_id": "1000"
+    },
+    {
+      "ms": 113.398917,
+      "query_id": "473"
+    },
+    {
+      "ms": 119.505625,
+      "query_id": "21"
+    },
+    {
+      "ms": 108.657625,
+      "query_id": "357"
+    }
+  ],
+  "total_parameters": 14731009,
+  "variant": "torch_cpu_uniform",
+  "warmup_lists": 5,
+  "weights_file": "lowrank/uniform_budget768/model.safetensors",
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

@@ -1,0 +1,228 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, ONNX Runtime CPU, dynamic INT8",
+  "device": "cpu",
+  "dtype": "int8 weights, dynamic activations",
+  "graph_optimization": "ORT default (all)",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "model_file": "model_int8.onnx",
+  "padding": "longest in batch",
+  "peak_rss_mib": 893.890625,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "provider": "CPUExecutionProvider",
+  "run": 1,
+  "runtime": "onnxruntime",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 5.7991321244796685,
+    "mean_ms": 172.43959588,
+    "p50_ms": 173.5794375,
+    "p95_ms": 194.41603125
+  },
+  "timings": [
+    {
+      "ms": 151.04125,
+      "query_id": "1135"
+    },
+    {
+      "ms": 183.942792,
+      "query_id": "620"
+    },
+    {
+      "ms": 194.731875,
+      "query_id": "867"
+    },
+    {
+      "ms": 186.554709,
+      "query_id": "1069"
+    },
+    {
+      "ms": 171.062959,
+      "query_id": "9"
+    },
+    {
+      "ms": 158.649584,
+      "query_id": "426"
+    },
+    {
+      "ms": 144.035791,
+      "query_id": "688"
+    },
+    {
+      "ms": 180.834291,
+      "query_id": "1138"
+    },
+    {
+      "ms": 194.03,
+      "query_id": "1360"
+    },
+    {
+      "ms": 180.336708,
+      "query_id": "757"
+    },
+    {
+      "ms": 193.581917,
+      "query_id": "1209"
+    },
+    {
+      "ms": 161.249875,
+      "query_id": "473"
+    },
+    {
+      "ms": 161.334416,
+      "query_id": "703"
+    },
+    {
+      "ms": 177.718083,
+      "query_id": "1315"
+    },
+    {
+      "ms": 197.086875,
+      "query_id": "1042"
+    },
+    {
+      "ms": 188.494125,
+      "query_id": "488"
+    },
+    {
+      "ms": 183.838041,
+      "query_id": "389"
+    },
+    {
+      "ms": 179.711875,
+      "query_id": "778"
+    },
+    {
+      "ms": 157.847208,
+      "query_id": "679"
+    },
+    {
+      "ms": 178.739875,
+      "query_id": "134"
+    },
+    {
+      "ms": 183.275208,
+      "query_id": "1103"
+    },
+    {
+      "ms": 159.757959,
+      "query_id": "182"
+    },
+    {
+      "ms": 133.886542,
+      "query_id": "428"
+    },
+    {
+      "ms": 163.103208,
+      "query_id": "812"
+    },
+    {
+      "ms": 175.894959,
+      "query_id": "21"
+    },
+    {
+      "ms": 162.743167,
+      "query_id": "177"
+    },
+    {
+      "ms": 178.77175,
+      "query_id": "1009"
+    },
+    {
+      "ms": 172.848,
+      "query_id": "89"
+    },
+    {
+      "ms": 159.182542,
+      "query_id": "357"
+    },
+    {
+      "ms": 174.199958,
+      "query_id": "1190"
+    },
+    {
+      "ms": 152.665459,
+      "query_id": "1387"
+    },
+    {
+      "ms": 191.197708,
+      "query_id": "14"
+    },
+    {
+      "ms": 159.050292,
+      "query_id": "250"
+    },
+    {
+      "ms": 185.624833,
+      "query_id": "1133"
+    },
+    {
+      "ms": 178.4765,
+      "query_id": "383"
+    },
+    {
+      "ms": 178.83875,
+      "query_id": "1114"
+    },
+    {
+      "ms": 167.0665,
+      "query_id": "1000"
+    },
+    {
+      "ms": 171.865958,
+      "query_id": "572"
+    },
+    {
+      "ms": 178.926042,
+      "query_id": "504"
+    },
+    {
+      "ms": 169.265792,
+      "query_id": "173"
+    },
+    {
+      "ms": 137.349833,
+      "query_id": "444"
+    },
+    {
+      "ms": 170.6805,
+      "query_id": "397"
+    },
+    {
+      "ms": 158.875625,
+      "query_id": "509"
+    },
+    {
+      "ms": 161.167,
+      "query_id": "942"
+    },
+    {
+      "ms": 170.949667,
+      "query_id": "108"
+    },
+    {
+      "ms": 190.200709,
+      "query_id": "272"
+    },
+    {
+      "ms": 176.525042,
+      "query_id": "779"
+    },
+    {
+      "ms": 162.064292,
+      "query_id": "542"
+    },
+    {
+      "ms": 172.958917,
+      "query_id": "594"
+    },
+    {
+      "ms": 199.744833,
+      "query_id": "541"
+    }
+  ],
+  "variant": "onnx_int8",
+  "warmup_lists": 5,
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

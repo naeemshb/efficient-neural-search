@@ -1,0 +1,227 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, adaptive ranks, PyTorch CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "padding": "longest in batch",
+  "peak_rss_mib": 669.671875,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "run": 2,
+  "runtime": "pytorch",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 8.370091928461852,
+    "mean_ms": 119.47300083999998,
+    "p50_ms": 119.6692285,
+    "p95_ms": 134.45254825
+  },
+  "timings": [
+    {
+      "ms": 120.912334,
+      "query_id": "108"
+    },
+    {
+      "ms": 113.318625,
+      "query_id": "703"
+    },
+    {
+      "ms": 113.796125,
+      "query_id": "177"
+    },
+    {
+      "ms": 135.889792,
+      "query_id": "1209"
+    },
+    {
+      "ms": 110.660917,
+      "query_id": "250"
+    },
+    {
+      "ms": 112.164291,
+      "query_id": "942"
+    },
+    {
+      "ms": 112.210167,
+      "query_id": "542"
+    },
+    {
+      "ms": 125.288125,
+      "query_id": "134"
+    },
+    {
+      "ms": 117.303958,
+      "query_id": "572"
+    },
+    {
+      "ms": 125.683792,
+      "query_id": "757"
+    },
+    {
+      "ms": 112.488583,
+      "query_id": "509"
+    },
+    {
+      "ms": 120.072291,
+      "query_id": "1114"
+    },
+    {
+      "ms": 122.579833,
+      "query_id": "620"
+    },
+    {
+      "ms": 105.8255,
+      "query_id": "1135"
+    },
+    {
+      "ms": 122.592083,
+      "query_id": "594"
+    },
+    {
+      "ms": 111.011917,
+      "query_id": "679"
+    },
+    {
+      "ms": 109.949834,
+      "query_id": "182"
+    },
+    {
+      "ms": 116.995792,
+      "query_id": "397"
+    },
+    {
+      "ms": 117.968375,
+      "query_id": "9"
+    },
+    {
+      "ms": 124.756,
+      "query_id": "778"
+    },
+    {
+      "ms": 118.972125,
+      "query_id": "1190"
+    },
+    {
+      "ms": 110.159208,
+      "query_id": "1387"
+    },
+    {
+      "ms": 122.398667,
+      "query_id": "1315"
+    },
+    {
+      "ms": 126.28475,
+      "query_id": "389"
+    },
+    {
+      "ms": 132.174125,
+      "query_id": "488"
+    },
+    {
+      "ms": 100.70175,
+      "query_id": "688"
+    },
+    {
+      "ms": 127.892208,
+      "query_id": "14"
+    },
+    {
+      "ms": 130.484917,
+      "query_id": "1069"
+    },
+    {
+      "ms": 126.350125,
+      "query_id": "1138"
+    },
+    {
+      "ms": 111.036417,
+      "query_id": "426"
+    },
+    {
+      "ms": 120.525416,
+      "query_id": "779"
+    },
+    {
+      "ms": 115.515666,
+      "query_id": "812"
+    },
+    {
+      "ms": 118.414459,
+      "query_id": "383"
+    },
+    {
+      "ms": 118.687792,
+      "query_id": "173"
+    },
+    {
+      "ms": 94.177,
+      "query_id": "428"
+    },
+    {
+      "ms": 126.862459,
+      "query_id": "272"
+    },
+    {
+      "ms": 138.542,
+      "query_id": "1042"
+    },
+    {
+      "ms": 123.416291,
+      "query_id": "1009"
+    },
+    {
+      "ms": 123.732167,
+      "query_id": "504"
+    },
+    {
+      "ms": 130.000583,
+      "query_id": "867"
+    },
+    {
+      "ms": 142.547125,
+      "query_id": "541"
+    },
+    {
+      "ms": 125.430417,
+      "query_id": "1103"
+    },
+    {
+      "ms": 98.976917,
+      "query_id": "444"
+    },
+    {
+      "ms": 120.361,
+      "query_id": "89"
+    },
+    {
+      "ms": 126.993083,
+      "query_id": "1133"
+    },
+    {
+      "ms": 132.695917,
+      "query_id": "1360"
+    },
+    {
+      "ms": 119.266166,
+      "query_id": "1000"
+    },
+    {
+      "ms": 115.315083,
+      "query_id": "473"
+    },
+    {
+      "ms": 116.059958,
+      "query_id": "21"
+    },
+    {
+      "ms": 108.207917,
+      "query_id": "357"
+    }
+  ],
+  "total_parameters": 14731009,
+  "variant": "torch_cpu_adaptive",
+  "warmup_lists": 5,
+  "weights_file": "lowrank/adaptive_budget768/model.safetensors",
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

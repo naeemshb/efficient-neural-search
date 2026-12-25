@@ -1,0 +1,8 @@
+{
+  "artifacts_root": "artifacts",
+  "onnx_fp32_bytes": 62833077,
+  "onnx_int8_bytes": 51737580,
+  "onnx_sidecar_files": [],
+  "pytorch_safetensors_bytes": 62467588,
+  "tokenizer_and_config_bytes": 712914
+}

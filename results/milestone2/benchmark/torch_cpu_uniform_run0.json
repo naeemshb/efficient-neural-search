@@ -1,0 +1,227 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, uniform rank 192, PyTorch CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "padding": "longest in batch",
+  "peak_rss_mib": 652.984375,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "run": 0,
+  "runtime": "pytorch",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 8.562666393929073,
+    "mean_ms": 116.78605168,
+    "p50_ms": 117.561396,
+    "p95_ms": 128.8422186
+  },
+  "timings": [
+    {
+      "ms": 113.59725,
+      "query_id": "812"
+    },
+    {
+      "ms": 118.588333,
+      "query_id": "383"
+    },
+    {
+      "ms": 120.427042,
+      "query_id": "594"
+    },
+    {
+      "ms": 109.085083,
+      "query_id": "473"
+    },
+    {
+      "ms": 126.312667,
+      "query_id": "867"
+    },
+    {
+      "ms": 123.059416,
+      "query_id": "757"
+    },
+    {
+      "ms": 119.998,
+      "query_id": "89"
+    },
+    {
+      "ms": 121.741666,
+      "query_id": "1138"
+    },
+    {
+      "ms": 107.089708,
+      "query_id": "679"
+    },
+    {
+      "ms": 114.260375,
+      "query_id": "1000"
+    },
+    {
+      "ms": 119.706375,
+      "query_id": "620"
+    },
+    {
+      "ms": 124.888917,
+      "query_id": "1133"
+    },
+    {
+      "ms": 126.086708,
+      "query_id": "1360"
+    },
+    {
+      "ms": 116.534459,
+      "query_id": "108"
+    },
+    {
+      "ms": 118.604625,
+      "query_id": "1009"
+    },
+    {
+      "ms": 107.722208,
+      "query_id": "426"
+    },
+    {
+      "ms": 111.048041,
+      "query_id": "942"
+    },
+    {
+      "ms": 129.6555,
+      "query_id": "1209"
+    },
+    {
+      "ms": 124.888458,
+      "query_id": "272"
+    },
+    {
+      "ms": 115.930167,
+      "query_id": "1190"
+    },
+    {
+      "ms": 120.074459,
+      "query_id": "779"
+    },
+    {
+      "ms": 110.547542,
+      "query_id": "177"
+    },
+    {
+      "ms": 116.401959,
+      "query_id": "572"
+    },
+    {
+      "ms": 120.060292,
+      "query_id": "778"
+    },
+    {
+      "ms": 106.50025,
+      "query_id": "357"
+    },
+    {
+      "ms": 119.313042,
+      "query_id": "504"
+    },
+    {
+      "ms": 109.0815,
+      "query_id": "250"
+    },
+    {
+      "ms": 111.590083,
+      "query_id": "509"
+    },
+    {
+      "ms": 115.489417,
+      "query_id": "21"
+    },
+    {
+      "ms": 119.301958,
+      "query_id": "1315"
+    },
+    {
+      "ms": 97.562959,
+      "query_id": "444"
+    },
+    {
+      "ms": 103.167292,
+      "query_id": "1135"
+    },
+    {
+      "ms": 92.653,
+      "query_id": "428"
+    },
+    {
+      "ms": 139.87475,
+      "query_id": "541"
+    },
+    {
+      "ms": 123.458167,
+      "query_id": "1103"
+    },
+    {
+      "ms": 116.489083,
+      "query_id": "397"
+    },
+    {
+      "ms": 133.034375,
+      "query_id": "1042"
+    },
+    {
+      "ms": 122.540791,
+      "query_id": "134"
+    },
+    {
+      "ms": 111.440042,
+      "query_id": "542"
+    },
+    {
+      "ms": 127.126041,
+      "query_id": "1069"
+    },
+    {
+      "ms": 115.821917,
+      "query_id": "9"
+    },
+    {
+      "ms": 125.940167,
+      "query_id": "14"
+    },
+    {
+      "ms": 105.6965,
+      "query_id": "1387"
+    },
+    {
+      "ms": 121.565417,
+      "query_id": "389"
+    },
+    {
+      "ms": 127.848208,
+      "query_id": "488"
+    },
+    {
+      "ms": 116.042208,
+      "query_id": "173"
+    },
+    {
+      "ms": 99.856834,
+      "query_id": "688"
+    },
+    {
+      "ms": 109.773291,
+      "query_id": "182"
+    },
+    {
+      "ms": 111.233375,
+      "query_id": "703"
+    },
+    {
+      "ms": 120.592667,
+      "query_id": "1114"
+    }
+  ],
+  "total_parameters": 14731009,
+  "variant": "torch_cpu_uniform",
+  "warmup_lists": 5,
+  "weights_file": "lowrank/uniform_budget768/model.safetensors",
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

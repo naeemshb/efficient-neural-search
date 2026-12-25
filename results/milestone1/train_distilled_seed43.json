@@ -1,0 +1,79 @@
+{
+  "alpha": 0.5,
+  "arm": "distilled",
+  "checkpoint": "artifacts/checkpoints/distilled_seed43",
+  "config": {
+    "alpha": 0.5,
+    "device": "mps",
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "list_size": 10,
+    "lr_schedule": "constant",
+    "max_grad_norm": 1.0,
+    "queries_per_update": 8,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "source_seed": 42,
+    "temperature": 2.0,
+    "weight_decay": 0.01
+  },
+  "curve": [
+    {
+      "dev": {
+        "mrr@10": 0.620528936212166,
+        "ndcg@10": 0.6458739327074211,
+        "recall@10": 0.7530020703933747
+      },
+      "epoch": 0
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6594597259193532,
+        "ndcg@10": 0.6897202348686736,
+        "recall@10": 0.8060041407867494
+      },
+      "epoch": 1,
+      "train_label_loss": 2.133987305552658,
+      "train_loss": 2.4169880141714595,
+      "train_soft_loss": 2.6999887249925556
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6798038055802031,
+        "ndcg@10": 0.7043701932488453,
+        "recall@10": 0.812215320910973
+      },
+      "epoch": 2,
+      "train_label_loss": 1.6895968602676636,
+      "train_loss": 1.893281298614577,
+      "train_soft_loss": 2.0969657289216026
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6816745538795228,
+        "ndcg@10": 0.7075807261382488,
+        "recall@10": 0.812215320910973
+      },
+      "epoch": 3,
+      "train_label_loss": 1.5555307191152172,
+      "train_loss": 1.7335963990746914,
+      "train_soft_loss": 1.911662075968442
+    }
+  ],
+  "determinism": "seeded; torch.use_deterministic_algorithms is not enabled on MPS, so bitwise repeatability is not guaranteed",
+  "dev_queries": 161,
+  "fingerprint": "4de6ddba48742deaaf2551293801d453d5b6ca5f602fb47054f0d05e541735dc",
+  "fit_queries": 646,
+  "limit": null,
+  "mps_driver_allocated_peak_mib": 3113.703125,
+  "peak_rss_mib": 1357.390625,
+  "seed": 43,
+  "selected_dev_ndcg@10": 0.7075807261382488,
+  "selected_epoch": 3,
+  "selection_rule": "highest development NDCG@10, earlier epoch on a tie",
+  "train_seconds": 164.94021883399955,
+  "validation_seconds": 19.863575957999274
+}

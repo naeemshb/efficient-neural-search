@@ -1,0 +1,228 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, ONNX Runtime CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "graph_optimization": "ORT default (all)",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "model_file": "model_fp32.onnx",
+  "padding": "longest in batch",
+  "peak_rss_mib": 926.921875,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "provider": "CPUExecutionProvider",
+  "run": 2,
+  "runtime": "onnxruntime",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 3.7305260241612954,
+    "mean_ms": 268.0587117,
+    "p50_ms": 270.9637915,
+    "p95_ms": 296.61901875
+  },
+  "timings": [
+    {
+      "ms": 269.033375,
+      "query_id": "108"
+    },
+    {
+      "ms": 252.25425,
+      "query_id": "703"
+    },
+    {
+      "ms": 254.938375,
+      "query_id": "177"
+    },
+    {
+      "ms": 295.540125,
+      "query_id": "1209"
+    },
+    {
+      "ms": 250.071083,
+      "query_id": "250"
+    },
+    {
+      "ms": 252.498375,
+      "query_id": "942"
+    },
+    {
+      "ms": 255.805708,
+      "query_id": "542"
+    },
+    {
+      "ms": 275.765167,
+      "query_id": "134"
+    },
+    {
+      "ms": 269.190834,
+      "query_id": "572"
+    },
+    {
+      "ms": 278.813417,
+      "query_id": "757"
+    },
+    {
+      "ms": 248.978292,
+      "query_id": "509"
+    },
+    {
+      "ms": 277.065,
+      "query_id": "1114"
+    },
+    {
+      "ms": 282.145292,
+      "query_id": "620"
+    },
+    {
+      "ms": 238.666666,
+      "query_id": "1135"
+    },
+    {
+      "ms": 273.745042,
+      "query_id": "594"
+    },
+    {
+      "ms": 248.234416,
+      "query_id": "679"
+    },
+    {
+      "ms": 253.062125,
+      "query_id": "182"
+    },
+    {
+      "ms": 266.0305,
+      "query_id": "397"
+    },
+    {
+      "ms": 266.948917,
+      "query_id": "9"
+    },
+    {
+      "ms": 277.914125,
+      "query_id": "778"
+    },
+    {
+      "ms": 272.551708,
+      "query_id": "1190"
+    },
+    {
+      "ms": 243.131209,
+      "query_id": "1387"
+    },
+    {
+      "ms": 274.870834,
+      "query_id": "1315"
+    },
+    {
+      "ms": 284.071708,
+      "query_id": "389"
+    },
+    {
+      "ms": 291.045375,
+      "query_id": "488"
+    },
+    {
+      "ms": 224.986208,
+      "query_id": "688"
+    },
+    {
+      "ms": 294.67125,
+      "query_id": "14"
+    },
+    {
+      "ms": 285.708958,
+      "query_id": "1069"
+    },
+    {
+      "ms": 280.671542,
+      "query_id": "1138"
+    },
+    {
+      "ms": 248.522958,
+      "query_id": "426"
+    },
+    {
+      "ms": 274.732667,
+      "query_id": "779"
+    },
+    {
+      "ms": 256.157125,
+      "query_id": "812"
+    },
+    {
+      "ms": 277.823416,
+      "query_id": "383"
+    },
+    {
+      "ms": 263.819084,
+      "query_id": "173"
+    },
+    {
+      "ms": 215.0165,
+      "query_id": "428"
+    },
+    {
+      "ms": 297.50175,
+      "query_id": "272"
+    },
+    {
+      "ms": 299.670875,
+      "query_id": "1042"
+    },
+    {
+      "ms": 276.9955,
+      "query_id": "1009"
+    },
+    {
+      "ms": 275.809542,
+      "query_id": "504"
+    },
+    {
+      "ms": 293.369292,
+      "query_id": "867"
+    },
+    {
+      "ms": 307.651791,
+      "query_id": "541"
+    },
+    {
+      "ms": 281.574167,
+      "query_id": "1103"
+    },
+    {
+      "ms": 219.481,
+      "query_id": "444"
+    },
+    {
+      "ms": 269.375875,
+      "query_id": "89"
+    },
+    {
+      "ms": 284.68625,
+      "query_id": "1133"
+    },
+    {
+      "ms": 295.437792,
+      "query_id": "1360"
+    },
+    {
+      "ms": 260.406041,
+      "query_id": "1000"
+    },
+    {
+      "ms": 250.275542,
+      "query_id": "473"
+    },
+    {
+      "ms": 267.329625,
+      "query_id": "21"
+    },
+    {
+      "ms": 248.888917,
+      "query_id": "357"
+    }
+  ],
+  "variant": "onnx_fp32",
+  "warmup_lists": 5,
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}

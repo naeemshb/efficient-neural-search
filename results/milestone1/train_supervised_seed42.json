@@ -1,0 +1,79 @@
+{
+  "alpha": 0.0,
+  "arm": "supervised",
+  "checkpoint": "artifacts/checkpoints/supervised_seed42",
+  "config": {
+    "alpha": 0.5,
+    "device": "mps",
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "list_size": 10,
+    "lr_schedule": "constant",
+    "max_grad_norm": 1.0,
+    "queries_per_update": 8,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "source_seed": 42,
+    "temperature": 2.0,
+    "weight_decay": 0.01
+  },
+  "curve": [
+    {
+      "dev": {
+        "mrr@10": 0.620528936212166,
+        "ndcg@10": 0.6458739327074211,
+        "recall@10": 0.7530020703933747
+      },
+      "epoch": 0
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6569160997732426,
+        "ndcg@10": 0.6805165605804302,
+        "recall@10": 0.7811594202898551
+      },
+      "epoch": 1,
+      "train_label_loss": 2.058064965874349,
+      "train_loss": 2.058064965874349,
+      "train_soft_loss": null
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6539238883959382,
+        "ndcg@10": 0.6859988481252518,
+        "recall@10": 0.8060041407867494
+      },
+      "epoch": 2,
+      "train_label_loss": 1.5986188347849652,
+      "train_loss": 1.5986188347849652,
+      "train_soft_loss": null
+    },
+    {
+      "dev": {
+        "mrr@10": 0.6617815242038845,
+        "ndcg@10": 0.6920351189814559,
+        "recall@10": 0.8060041407867494
+      },
+      "epoch": 3,
+      "train_label_loss": 1.3883828052842915,
+      "train_loss": 1.3883828052842915,
+      "train_soft_loss": null
+    }
+  ],
+  "determinism": "seeded; torch.use_deterministic_algorithms is not enabled on MPS, so bitwise repeatability is not guaranteed",
+  "dev_queries": 161,
+  "fingerprint": "4de6ddba48742deaaf2551293801d453d5b6ca5f602fb47054f0d05e541735dc",
+  "fit_queries": 646,
+  "limit": null,
+  "mps_driver_allocated_peak_mib": 3113.703125,
+  "peak_rss_mib": 1354.484375,
+  "seed": 42,
+  "selected_dev_ndcg@10": 0.6920351189814559,
+  "selected_epoch": 3,
+  "selection_rule": "highest development NDCG@10, earlier epoch on a tie",
+  "train_seconds": 164.281635542,
+  "validation_seconds": 19.838875083999937
+}

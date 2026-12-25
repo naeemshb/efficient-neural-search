@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efficient-search"
+version = "0.1.0"
+description = "Distillation, INT8 quantization and low-rank compression for scientific claim search on Apple silicon"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch",
+  "transformers",
+  "tokenizers",
+  "safetensors",
+  "numpy",
+  "scipy",
+  "rank-bm25",
+  "onnx",
+  "onnxruntime",
+  "onnxscript",
+  "psutil",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "ir-measures"]
+dense = ["sentence-transformers", "faiss-cpu"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs downloaded models or data and the Mac hardware (deselected by default)"]
+addopts = "-m 'not integration'"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501", "E741", "B905", "E402"]

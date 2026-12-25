@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+data/
+# Local artifacts stay out of the repository, except the small rank manifests.
+artifacts/*
+!artifacts/lowrank/
+artifacts/lowrank/*/*
+!artifacts/lowrank/*/rank_manifest.json
+*.safetensors
+*.bin
+*.pt
+*.onnx
+*.onnx.data
+*.log
+*.egg-info/

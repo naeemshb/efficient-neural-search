@@ -1,0 +1,228 @@
+{
+  "batch_pairs": 4,
+  "description": "distilled MiniLM seed 42, ONNX Runtime CPU, FP32",
+  "device": "cpu",
+  "dtype": "float32",
+  "graph_optimization": "ORT default (all)",
+  "inter_op_threads": 1,
+  "intra_op_threads": 4,
+  "model_file": "model_fp32.onnx",
+  "padding": "longest in batch",
+  "peak_rss_mib": 938.078125,
+  "peak_rss_scope": "fresh process: load, warm-up and inference (ru_maxrss, bytes on macOS)",
+  "provider": "CPUExecutionProvider",
+  "run": 2,
+  "runtime": "onnxruntime",
+  "summary": {
+    "lists": 50,
+    "lists_per_second": 3.4899374929608125,
+    "mean_ms": 286.5380832800001,
+    "p50_ms": 290.3072295,
+    "p95_ms": 316.69638764999996
+  },
+  "timings": [
+    {
+      "ms": 289.870334,
+      "query_id": "108"
+    },
+    {
+      "ms": 272.375,
+      "query_id": "703"
+    },
+    {
+      "ms": 276.362375,
+      "query_id": "177"
+    },
+    {
+      "ms": 321.474959,
+      "query_id": "1209"
+    },
+    {
+      "ms": 269.391625,
+      "query_id": "250"
+    },
+    {
+      "ms": 272.8,
+      "query_id": "942"
+    },
+    {
+      "ms": 276.105708,
+      "query_id": "542"
+    },
+    {
+      "ms": 296.759583,
+      "query_id": "134"
+    },
+    {
+      "ms": 289.050958,
+      "query_id": "572"
+    },
+    {
+      "ms": 300.325708,
+      "query_id": "757"
+    },
+    {
+      "ms": 268.596333,
+      "query_id": "509"
+    },
+    {
+      "ms": 297.617583,
+      "query_id": "1114"
+    },
+    {
+      "ms": 304.649083,
+      "query_id": "620"
+    },
+    {
+      "ms": 256.12575,
+      "query_id": "1135"
+    },
+    {
+      "ms": 293.340333,
+      "query_id": "594"
+    },
+    {
+      "ms": 265.827792,
+      "query_id": "679"
+    },
+    {
+      "ms": 271.877625,
+      "query_id": "182"
+    },
+    {
+      "ms": 286.077792,
+      "query_id": "397"
+    },
+    {
+      "ms": 286.101125,
+      "query_id": "9"
+    },
+    {
+      "ms": 298.568958,
+      "query_id": "778"
+    },
+    {
+      "ms": 291.614583,
+      "query_id": "1190"
+    },
+    {
+      "ms": 258.958208,
+      "query_id": "1387"
+    },
+    {
+      "ms": 292.839083,
+      "query_id": "1315"
+    },
+    {
+      "ms": 302.121,
+      "query_id": "389"
+    },
+    {
+      "ms": 310.111208,
+      "query_id": "488"
+    },
+    {
+      "ms": 241.518333,
+      "query_id": "688"
+    },
+    {
+      "ms": 312.141875,
+      "query_id": "14"
+    },
+    {
+      "ms": 304.850542,
+      "query_id": "1069"
+    },
+    {
+      "ms": 296.842375,
+      "query_id": "1138"
+    },
+    {
+      "ms": 264.506416,
+      "query_id": "426"
+    },
+    {
+      "ms": 290.744125,
+      "query_id": "779"
+    },
+    {
+      "ms": 271.215709,
+      "query_id": "812"
+    },
+    {
+      "ms": 296.950417,
+      "query_id": "383"
+    },
+    {
+      "ms": 280.508583,
+      "query_id": "173"
+    },
+    {
+      "ms": 227.37375,
+      "query_id": "428"
+    },
+    {
+      "ms": 311.827875,
+      "query_id": "272"
+    },
+    {
+      "ms": 318.292125,
+      "query_id": "1042"
+    },
+    {
+      "ms": 295.791417,
+      "query_id": "1009"
+    },
+    {
+      "ms": 294.949958,
+      "query_id": "504"
+    },
+    {
+      "ms": 313.4665,
+      "query_id": "867"
+    },
+    {
+      "ms": 326.890083,
+      "query_id": "541"
+    },
+    {
+      "ms": 298.834042,
+      "query_id": "1103"
+    },
+    {
+      "ms": 233.558083,
+      "query_id": "444"
+    },
+    {
+      "ms": 288.343458,
+      "query_id": "89"
+    },
+    {
+      "ms": 302.900792,
+      "query_id": "1133"
+    },
+    {
+      "ms": 314.746042,
+      "query_id": "1360"
+    },
+    {
+      "ms": 277.430458,
+      "query_id": "1000"
+    },
+    {
+      "ms": 266.2545,
+      "query_id": "473"
+    },
+    {
+      "ms": 284.04,
+      "query_id": "21"
+    },
+    {
+      "ms": 263.984,
+      "query_id": "357"
+    }
+  ],
+  "variant": "onnx_fp32",
+  "warmup_lists": 5,
+  "workload_hash": "f1412b74bb13c052a489a355bf4f4451922d7d75aee57557917289467c013f19"
+}
