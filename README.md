@@ -1,20 +1,28 @@
 # Efficient neural reranking on Apple silicon
 
+[![Tests and saved results](https://github.com/naeemshb/efficient-neural-search/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/naeemshb/efficient-neural-search/actions/workflows/checks.yml)
+
 [Research note](docs/RESEARCH_NOTE.md) · [Test results](results/final/test/tables.md) · [Verify the numbers](#verify-the-saved-results) · [Source code](src/efficient_search/) · [Reproduce the study](docs/REPRODUCING.md)
 
-I built a search pipeline to find evidence for or against scientific claims. BM25 retrieves 20 candidates from 5,183 SciFact abstracts. I tested whether knowledge distillation, INT8 quantization and low-rank compression could make reranking those candidates cheaper.
+On my M3 Pro, reranking 20 scientific abstracts took a median of **2.86 seconds** with Qwen3-Reranker-0.6B on MPS and **129 ms** with a 15.6M-parameter MiniLM student on the CPU. Qwen ranked the abstracts more accurately, leading the student by [0.0333 NDCG@10](results/final/test/tables.md#planned-comparisons-absolute-ndcg10-difference) on 300 SciFact test queries.
 
-**The fastest configuration I measured took 119.3 ms per list** on an Apple M3 Pro CPU. I used randomized SVD to factor four MiniLM weight matrices at rank 192. Median latency fell **8.8%** against the matched PyTorch baseline. Test NDCG@10 changed by −0.0014, with a paired 95% interval of [−0.0124, +0.0097].
+I wanted to know how much of MiniLM’s improvement came from learning to match Qwen’s scores. [Relevance labels alone](#what-changed-ranking-quality) accounted for most of it. Adding the teacher’s scores helped on the development set, but the test results were inconclusive.
+
+The [timings](results/milestone1/milestone1_report.md#local-inference-benchmark-m3-pro-one-query-with-20-documents-warm-concurrency-one) reflect differences in model, device and batch size. Qwen scored one query–abstract pair at a time and MiniLM scored four. To measure the effect of compression, I compared each version of MiniLM with its own FP32 baseline.
+
+## What made MiniLM faster?
+
+**The fastest configuration took 119.3 ms per list.** I used randomized SVD to replace four MiniLM weight matrices with pairs of smaller matrices at rank 192. Median latency fell **8.8%** in PyTorch. Test NDCG@10 changed by −0.0014, with a paired 95% interval of [−0.0124, +0.0097].
 
 ![Median latency for 20 abstracts. ONNX Runtime fell from 277.0 to 163.7 ms with INT8. PyTorch fell from 130.8 to 119.3 ms with uniform rank 192.](docs/figures/latency.png)
 
-**Why benchmark two runtimes?** Dynamic INT8 cut ONNX Runtime median latency by **40.9%**. PyTorch FP32 still finished 34.6 ms sooner than ONNX INT8. I measured the dense PyTorch model again in the second session to isolate the effect of factorization.
+Dynamic INT8 cut ONNX Runtime median latency by **40.9%**. PyTorch FP32 still finished 34.6 ms sooner than ONNX INT8. I measured the dense PyTorch model again in the second session to isolate the effect of factorization.
 
 Both sessions used the same 50 development queries, three fresh processes per variant and one request at a time. Latency includes tokenization, scoring and sorting. It excludes retrieval and model loading. [ONNX session](results/milestone1/benchmark_summary.json) · [Low-rank session](results/milestone2/benchmark_summary.json) · [Benchmark code](src/efficient_search/benchmark.py)
 
 ## What changed ranking quality?
 
-I fine-tuned a **15.6M-parameter MiniLM cross-encoder** twice per seed (42, 43, 44). One run used relevance labels alone. The other added a listwise loss from **Qwen3-Reranker-0.6B** scores. I chose the distilled seed 42 model in advance for both compression studies and selected the epoch by development NDCG@10.
+BM25 retrieved 20 candidates from 5,183 SciFact abstracts for each scientific claim. I fine-tuned the MiniLM cross-encoder twice per seed (42, 43, 44). One run used relevance labels alone. The other added a listwise loss from Qwen’s scores. I chose the distilled seed 42 model in advance for the teacher comparison and both compression studies, then selected the epoch by development NDCG@10.
 
 | SciFact test, 300 queries | NDCG@10 |
 |---|---:|
@@ -24,7 +32,7 @@ I fine-tuned a **15.6M-parameter MiniLM cross-encoder** twice per seed (42, 43, 
 | Supervised MiniLM, three-seed mean | 0.6988 |
 | Distilled MiniLM, three-seed mean | 0.7009 |
 
-**Label-only training accounted for most of the gain.** For seed 42, adding teacher scores improved development NDCG@10 by 0.0098. On test, the difference was −0.0002. The three-seed comparison also showed no clear advantage for distillation.
+For seed 42, adding teacher scores improved development NDCG@10 by 0.0098. On test, the difference was −0.0002. The three-seed comparison also showed no clear advantage for distillation.
 
 | Test comparison | Δ NDCG@10 | Paired 95% interval |
 |---|---:|---:|
@@ -93,4 +101,8 @@ To redraw the [latency chart](reports/make_latency_figure.py) from the saved sum
 
 [Training loss](src/efficient_search/losses.py) · [ONNX export and quantization](src/efficient_search/export.py) · [Randomized SVD and rank allocation](src/efficient_search/compression.py) · [Evaluation](src/efficient_search/final.py) · [Tests](tests/)
 
-The [research note](docs/RESEARCH_NOTE.md) covers the design, [training curves](docs/figures/m1_training_curves.png), [quality versus p95 latency](docs/figures/m2_quality_vs_p95.png) and limits of this single-dataset study. See the [reproduction guide](docs/REPRODUCING.md) for a separate training run and [data and model attribution](docs/DATA_AND_MODELS.md) for the pinned revisions and licensing information.
+The [research note](docs/RESEARCH_NOTE.md) covers the design, [training curves](docs/figures/m1_training_curves.png), [quality versus p95 latency](docs/figures/m2_quality_vs_p95.png) and limits of this single-dataset study. The [reproduction guide](docs/REPRODUCING.md) explains how to repeat the study from scratch.
+
+## License
+
+The original code in this repository is available under the [MIT License](LICENSE). See [Data and models](docs/DATA_AND_MODELS.md) for the separate terms and sources for SciFact, Qwen and MiniLM.

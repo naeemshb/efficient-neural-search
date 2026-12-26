@@ -53,11 +53,15 @@ The direction changed across subsets for all three seeds. The subsets also diffe
 
 I timed the distilled seed 42 model on a MacBook Pro with an M3 Pro and 18 GB of memory. Each CPU run used four intra-op threads, one inter-op thread and batches of four pairs. After five warm-up requests, I timed 50 development queries, one at a time. I pooled three fresh-process runs per configuration. Each timing includes tokenization through sorting and excludes retrieval and model loading.
 
-**Dynamic INT8.** I exported the model to ONNX opset 20. On 3,220 development pairs, the largest absolute logit error against PyTorch was 2.15 × 10⁻⁵ with no change in ranking. Dynamic quantization converted 14 weight tensors in linear operations to INT8. The graph shrank from 59.9 to 49.3 MiB. Median latency in ONNX Runtime fell from 277.0 to 163.7 ms, while PyTorch FP32 took 129.1 ms in that session.
+**Dynamic INT8.** I exported the model to ONNX opset 20. On 3,220 development pairs, the largest absolute logit error against PyTorch was 2.15 × 10⁻⁵ with no change in ranking. Dynamic quantization cut median latency in ONNX Runtime from 277.0 to 163.7 ms. PyTorch FP32 took 129.1 ms in the same session.
+
+The [ONNX file](../results/milestone1/quantization.json) shrank by 17.7%, from 59.9 to 49.3 MiB. I quantized 14 weight matrices used by `MatMul` and `Gemm`. The [embedding tables stayed in FP32](../results/milestone1/milestone1_report.md#int8-quantization) and still occupied about 45.5 MiB. That left relatively little of the file to compress.
 
 On test, INT8 changed NDCG@10 by +0.0029 [−0.0037, +0.0095] against ONNX FP32. I detected no loss in this metric. The interval leaves room for a small loss or gain. Recall@10 fell from 0.8189 to 0.8156 and 20 lists changed their top result.
 
 **Randomized SVD.** I decomposed the four MiniLM feed-forward projections once per budget using `torch.svd_lowrank` with q = 304 and three power iterations. Each projection is 1,536 × 384 or its transpose. Every unit of rank costs 1,920 weights, so a total rank of 768 gives both allocations exactly 1,474,560 factor weights. This removes 37.5% of the four matrices and 5.67% of the entire model. I ran the factors directly without recovery training.
+
+Exact SVD is practical at this size, so I used it to [check the first layer’s intermediate projection](../results/milestone2/compression_budget768.json#L12-L19). At rank 192, the relative Frobenius reconstruction error was 0.41899 with exact SVD and 0.41907 with randomized SVD. I measured how quickly MiniLM ran with the smaller factors in place. The one-time cost of computing those factors was outside the benchmark.
 
 ![Singular values, retained energy and rank allocations for four feed-forward matrices](figures/m2_ranks_and_spectra.png)
 

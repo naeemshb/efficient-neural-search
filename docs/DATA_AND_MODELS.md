@@ -31,7 +31,7 @@ The student was pretrained on MS MARCO, which has its own non-commercial terms. 
 
 ## This repository
 
-I have not attached a licence to the code and result files in this repository yet.
+The [MIT License](../LICENSE) covers the original code in this repository. The datasets and model checkpoints retain their own terms, as described above.
 
 ## Sources
 
